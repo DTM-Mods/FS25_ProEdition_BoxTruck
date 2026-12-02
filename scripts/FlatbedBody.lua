@@ -47,7 +47,7 @@ end
 -- Pallet pickup zones the same size as the Krone ProfiLiner's (user, 2026-11-12: "when I pull up to load pallets,
 -- I'm getting all of them that are on the ground that a ProfiLiner can get"). UAL sizes the side pickup zones from
 -- the load area (length + width/2, 3 x height); our deck is 6.70 m, the ProfiLiner's 13.40 m x 2.50 m high, so ours
--- only reached about half as far. Only the side zones are resized, centred on the load area, and only on our two
+-- only reached about half as far. Only the side zones are resized, centered on the load area, and only on our two
 -- trucks (flatbed, and the box truck: user, 2026-11-12 "for the box truck too, the same loading area"; BoxTruckBody
 -- calls this too). The load areas themselves stay real. All sizes are the ProfiLiner's own (UAL default 2.44 x 2.50
 -- x 13.4), so both trucks get exactly its zone.

@@ -9,19 +9,19 @@ Read 2026-10-21 from the zip (i3d node positions worked out to world space, truc
 |---|---|
 | Size (xml `<size>`) | 2.65 wide x 9.9 long x 4.0 high, lengthOffset 0.65 |
 | Mass | 3,000 kg main + 3,000 kg 2nd component (+ 2 x 200 kg ramps) |
-| Centre of mass | 0 0.8 -2.5 |
+| Center of mass | 0 0.8 -2.5 |
 | Engine | 600 hp spec, max 90 km/h forward, 15 km/h reverse |
 | Price | 190,000 |
 
 ## Wheels / axles
 | What | Value |
 |---|---|
-| Layout | 6x2 / 6x4: one front steer axle + rear tandem (both rear axles dual tyres) |
+| Layout | 6x2 / 6x4: one front steer axle + rear tandem (both rear axles dual tires) |
 | Front axle | z = +3.06 |
 | Rear axle 1 / 2 | z = -2.09 / -3.45 (tandem spacing 1.36 m) |
-| Wheelbase | 5.15 m (front to 1st rear), 5.83 m (front to tandem centre) |
+| Wheelbase | 5.15 m (front to 1st rear), 5.83 m (front to tandem center) |
 | Track (node x) | front +-0.88 (1.76 m), rear +-0.77 (1.54 m, inner dual) |
-| Tyres | Continental 315/60 R22.5 (HD3) or 315/80 R22.5 (CrossTrac); about 0.95-1.08 m diameter |
+| Tires | Continental 315/60 R22.5 (HD3) or 315/80 R22.5 (CrossTrac); about 0.95-1.08 m diameter |
 | Lift axle | yes, animation `clearance` |
 
 ## Load box (curtain sides + net, roof)

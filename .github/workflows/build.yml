@@ -28,3 +28,5 @@ jobs:
       test-tag: ${{ inputs.test-tag || '' }}
       # Settings for this mod (see DTM-Mods/.github ci/README.md):
       zip-name: FS25_BoxTruck_ProEdition     # the mod's real zip name (differs from the repository name)
+      test-command: python tests/run_all.py  # offline tests: XML data and the three scripts (lupa)
+      spec-check: strict                     # docs/specs: every requirement needs a test or [manual]
