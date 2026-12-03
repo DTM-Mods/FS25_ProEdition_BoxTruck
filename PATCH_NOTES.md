@@ -22,7 +22,7 @@
 
 ## 1.5.4.0
 - Both trucks: with Universal Autoload, the zone they pick pallets up from beside the truck is now the same size as the Krone ProfiLiner's (14.6 m long, centered on the load area), so pulling up to a row of pallets reaches the same ones a ProfiLiner would. Each truck still holds only what fits on it.
-- Flatbed: the black frame bar under the side walls no longer flickers with the gray deck-edge rail; it now shows cleanly all the way round.
+- Flatbed: the black frame bar under the side walls no longer flickers with the gray deck-edge rail; it now shows cleanly all the way around.
 
 ## 1.5.3.0
 - Flatbed: milk pallets and other euro pallets load across the deck again (two side by side) instead of long side front to back. The truck now always gives Universal Autoload its correct loading area, even when an older saved setting exists.

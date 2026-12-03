@@ -54,6 +54,9 @@ shapes. The movements themselves are the animations of BOX. Its Universal Autolo
   gathered shapes of each side under that side's open curtain pivot (the i3d mappings `curtainLeftOpen` and
   `curtainRightOpen`), at the pivot's origin, and shows the pivot. When the truck is deleted it releases the file. If
   the file can't be loaded it logs an error and the truck has no gathered shapes.
+- **BODY-405** A truck without the i3d mapping of an open curtain pivot, or a `gatheredCurtains.i3d` without one of
+  its six groups (BOX-320), stops loading with the error "Box Truck: missing curtain open pivot" or "Box Truck:
+  missing gathered curtain variant".
 - **BODY-410** It hides the closed curtain's cloth, inner lining, four prints, band, straps and buckles
   (`curtain<Side>Cloth`, `InnerLining`, `ProEdition`, `DesignKrone`, `DesignFSL`, `DesignGIANTS`, `Band`, `Straps`,
   `Buckles`) and the old gathered meshes (`curtain<Side>Gathered`, `curtain<Side>GatheredStraps`). The closed
@@ -65,7 +68,8 @@ shapes. The movements themselves are the animations of BOX. Its Universal Autolo
 - **BODY-440** When a curtain starts to open on the server (speed above 0, or, when no speed is given, the
   animation's current speed) and it isn't open or opening already, the server picks a shape from 1 to 3 at random for
   that side, shows it and sends it to every client, before the animation starts. Closing, or opening a curtain that
-  is opening already, keeps the shape; the other side keeps its own. The animation itself plays as the game's would.
+  is opening already, keeps the shape; the other side keeps its own. The animation itself plays as the game's would,
+  also when it is played before the script has loaded the truck's parts (then no shape is picked).
 - **BODY-450** The gathered shape follows the first 1.2 seconds of the curtain animation: the shader parameter
   `curtainShape` of every mesh of all three shapes of that side gets the fraction elapsed / 1.2 s (elapsed =
   animation time x duration), limited to 0 to 1, and the previous frame's fraction. After 1.2 seconds it stays

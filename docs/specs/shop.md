@@ -22,6 +22,7 @@ while the shop loads. When Winston9587's store category mod is loaded, the tile 
 - **SHOP-140** Without Winston9587's section, the mod's own section is created from modDesc (unless a section of that
   name exists already) and the tile is loaded from modDesc into it.
 - **SHOP-150** A tile whose name the shop knows already is not added a second time.
-- **SHOP-160** When modDesc.xml can't be read, nothing is registered and the item still loads.
+- **SHOP-160** When modDesc.xml can't be read, nothing is registered and the item still loads; later items of this
+  mod don't try again until the next map is loaded.
 - **SHOP-170** In the shop the tile shows the Box Truck image and holds both trucks, after the game's vehicle
   sections or beside Winston9587's tile. [manual]

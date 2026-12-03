@@ -52,7 +52,8 @@ and `scripts/FlatbedBody.lua` (Flatbed, and the pickup zones of both).
   range is extended), centered on the load area; the left zone sits at x = 1.1 x (width + 2.44) / 2, the right one
   at minus that.
 - **UAL-220** The trigger node is scaled to that size minus twice Universal Autoload's `TRIGGER_DELTA` (0.1 when it
-  has none), and the trigger records its size, its size per scale unit and its offset.
+  has none), and the trigger records its size, its size per scale unit and its offset. A side trigger that is
+  missing or has no node is left out; the rear trigger is never changed.
 - **UAL-230** Other vehicles' pickup zones stay as Universal Autoload made them.
 - **UAL-240** In the game, pulling up beside a row of pallets loads the same pallets a ProfiLiner would get, through
   an open curtain or the open rear doors, and unloads them to the open side. [manual]

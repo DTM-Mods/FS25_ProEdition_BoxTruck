@@ -59,6 +59,7 @@ function newTruck(opts)
         local n = buildTree(spec)
         v.i3dMappings[name] = {nodeId = n}
     end
+    if opts.dropMapping ~= nil then v.i3dMappings[opts.dropMapping] = nil end
     BoxTruckBody.onLoad(v, nil)
     return v
 end
@@ -400,6 +401,32 @@ def test_gathered_load():
     lua.execute("I3D.fail = false")
 
 
+def test_missing_nodes():
+    lua = lua_state()
+    r = lua.eval(r'''(function()
+        local out = {}
+        for i, name in ipairs({"curtainLeftOpen", "curtainRightOpen"}) do
+            local ok, err = pcall(newTruck, {dropMapping = name})
+            out[i] = {ok, tostring(err)}
+        end
+        local full = ASSET_SPEC
+        local cut = {}
+        for _, g in ipairs(full) do if g.name ~= "gatheredRight3" then table.insert(cut, g) end end
+        ASSET_SPEC = cut
+        local ok, err = pcall(newTruck)
+        ASSET_SPEC = full
+        out[3] = {ok, tostring(err)}
+        local fine = pcall(newTruck)
+        out[4] = {fine, ""}
+        return out end)()''')
+    rows = [(x[1], x[2]) for x in lua_list(r)]
+    check(rows[0][0] is False and "Box Truck: missing curtain open pivot" in rows[0][1]
+          and rows[1][0] is False and "Box Truck: missing curtain open pivot" in rows[1][1],
+          "BODY-405 a truck without an open curtain pivot mapping stops loading with an error (%s)" % rows[:2])
+    check(rows[2][0] is False and "Box Truck: missing gathered curtain variant" in rows[2][1] and rows[3][0] is True,
+          "BODY-405 an asset without one of the six groups stops loading with an error (%s)" % rows[2:])
+
+
 def test_hidden_surfaces():
     lua = lua_state()
     r = lua.eval(r'''(function()
@@ -504,6 +531,11 @@ def test_random_shape():
         local c = newTruck({server = false}); BROADCASTS = {}
         c:playAnimation("boxCurtainLeft", 1, 0, false); out.client = #rolls; out.clientSent = #BROADCASTS
         out.clientPlayed = PLAYS[#PLAYS].name
+        -- played before onLoad has set up the parts: passes straight through
+        local early = newTruck(); early[BoxTruckBody.SPEC_TABLE_NAME] = {}
+        local n = #rolls; BROADCASTS = {}; PLAYS = {}
+        local ok, res = pcall(function() return early:playAnimation("boxCurtainLeft", 1, 0, false) end)
+        out.early = {ok, res, #rolls - n, #BROADCASTS, PLAYS[1] and PLAYS[1].name}
         return out end)()''')
     check(r.res == "superResult" and r.plays[1].name == "boxCurtainLeft" and r.plays[1].speed == 1
           and r.plays[1].time == 0 and r.plays[1].noEventSend is False and r.plays[1].sounds is True,
@@ -522,6 +554,9 @@ def test_random_shape():
     check(r.reopen == 3 and r.leftNow == 1, "BODY-440 reopening a closing curtain picks a new shape")
     check(r.client == 3 and r.clientSent == 0 and r.clientPlayed == "boxCurtainLeft",
           "BODY-440 a client never picks or sends a shape (BODY-310), the animation still plays")
+    check(lua_list(r.early) == [True, "superResult", 0, 0, "boxCurtainLeft"],
+          "BODY-440 played before the parts are loaded, the animation plays as the game's, no shape is picked (%s)"
+          % lua_list(r.early))
 
 
 def test_curtain_shape():

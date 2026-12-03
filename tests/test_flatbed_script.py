@@ -175,6 +175,30 @@ def test_pickup_sizes():
     check(abs(z.sL[1] - (3 * 2.44 - 0.5)) < 1e-9, "UAL-220 Universal Autoload's own TRIGGER_DELTA is used")
     z = zones(lua, "spec_other.thing")
     check(z.L.sizeX is None and z.sL is None, "UAL-230 a vehicle of another mod keeps its pickup zones")
+    r = lua.eval(r'''(function(key)
+        SCALES, TRANS = {}, {}
+        local ual = newUal(); ual.updateLoadingTriggers = function() return "r" end
+        FlatbedBody.hookPickupZones(ual)
+        local out = {}
+        -- our truck before Universal Autoload has measured its load volume: zones untouched
+        local t = truckWithTriggers(key); t.spec_universalAutoload.loadVolume = nil
+        out.noVolume = {ual.updateLoadingTriggers(t), t.spec_universalAutoload.triggers.leftPickupTrigger.sizeX == nil
+            and SCALES[t.spec_universalAutoload.triggers.leftPickupTrigger.node] == nil}
+        -- without triggers: nothing to resize, no error
+        local u = truckWithTriggers(key); u.spec_universalAutoload.triggers = nil
+        out.noTriggers = {pcall(function() return ual.updateLoadingTriggers(u) end)}
+        -- a side trigger without a node, the other one missing: left out, no error
+        local w = truckWithTriggers(key)
+        w.spec_universalAutoload.triggers.leftPickupTrigger.node = nil
+        w.spec_universalAutoload.triggers.rightPickupTrigger = nil
+        local ok = pcall(function() ual.updateLoadingTriggers(w) end)
+        out.noNode = {ok, w.spec_universalAutoload.triggers.leftPickupTrigger.sizeX == nil}
+        return out end)''')("spec_%s.flatbedBody" % MOD_NAME)
+    check(lua_list(r.noVolume) == ["r", True],
+          "UAL-210 our truck without a load volume keeps its pickup zones (%s)" % lua_list(r.noVolume))
+    check(lua_list(r.noTriggers) == [True, "r"], "UAL-210 our truck without pickup triggers: nothing changes")
+    check(lua_list(r.noNode) == [True, True],
+          "UAL-220 a side trigger that is missing or has no node is left out (%s)" % lua_list(r.noNode))
 
 
 def main():

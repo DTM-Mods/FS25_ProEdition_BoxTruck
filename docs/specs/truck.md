@@ -15,6 +15,8 @@ colors, lights and AI setup, kept as the game has them. The body on the back is 
   cab option and color are the same on both trucks: those blocks are identical in `boxTruck.xml` and
   `flatbedTruck.xml` (all but the aero parts default, TRUCK-310, the lights the flatbed adds, FLAT-300, where the
   back lights and the rear plate sit, FLAT-310, and the Flatbed's other wheels, FLAT-400).
+- **TRUCK-050** The cab has three cameras, the outdoor camera (rotatable, 5.6 to 40 m away) and the driver's and the
+  passenger's indoor cameras, and one passenger seat (`seatPassenger`, leaving the truck at `exitPointPassenger`).
 
 ## Engines and tanks
 - **TRUCK-100** The shop offers four engines: FH425 City Hauler (425 hp, included), FH515 Regional Hauler (515 hp,
@@ -24,6 +26,7 @@ colors, lights and AI setup, kept as the game has them. The body on the back is 
   the game's powershift transmission (axle ratio 11).
 - **TRUCK-120** The tanks hold 755 l of diesel, 64 l of DEF and 4,000 l of air; none of them shows in the shop or on
   the HUD as cargo.
+- **TRUCK-130** The engine takes 3 seconds to start.
 
 ## Wheels and steering
 - **TRUCK-200** The standard wheel configuration "8×4 Tag" (Continental, saveId `CONTINENTAL_8X4_TAG`, no extra cost)

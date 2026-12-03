@@ -316,6 +316,23 @@ SHARED = ["annotation", "configurationSets", "designConfigurations", "design3Con
           "designColor2Configurations", "rimColorConfigurations", "wearable", "washable"]
 
 
+def test_cab():
+    for veh, label in ((BOX, "Box Truck"), (FLAT, "Flatbed")):
+        ent = veh.find("enterable")
+        cams = ent.findall("cameras/camera")
+        out = cams[0] if cams else None
+        check([(c.get("node"), c.get("isInside")) for c in cams] == [("outdoorCamera", None), ("indoorCamera", "true")]
+              and out.get("rotatable") == "true" and (out.get("transMin"), out.get("transMax")) == ("5.6", "40"),
+              "TRUCK-050 %s: the outdoor camera (rotatable, 5.6 to 40 m) and the driver's indoor camera" % label)
+        seats = ent.findall("passengerSeats/passengerSeat")
+        check(len(seats) == 1 and seats[0].get("node") == "seatPassenger"
+              and seats[0].get("exitPoint") == "exitPointPassenger"
+              and [(c.get("node"), c.get("isInside")) for c in seats[0].findall("camera")]
+              == [("indoorCameraPassenger", "true")],
+              "TRUCK-050 %s: one passenger seat with its own indoor camera, leaving at exitPointPassenger" % label)
+        check(veh.findtext("motorized/motorStartDuration") == "3000", "TRUCK-130 %s: the engine starts in 3 s" % label)
+
+
 def test_truck_shared():
     for tag in SHARED:
         b, f = BOX.find(tag), FLAT.find(tag)

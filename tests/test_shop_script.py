@@ -149,6 +149,18 @@ def test_moddesc_unreadable():
         return {ok, res, #SM_LOG, SHOP_CALLS[#SHOP_CALLS][1]} end)()''')
     check(r[1] is True and r[2] == "itemResult" and r[3] == 0 and r[4] == "loadItem",
           "SHOP-160 an unreadable modDesc registers nothing and the item still loads")
+    r = lua.eval(r'''(function()
+        XML_FAIL = true; SM_LOG = {}; XML_LOADS = {}
+        local sm = newStore(false); StoreManager.loadMapData(sm)
+        loadItem(sm, "boxTruck.xml", "", "FS25_BoxTruck_ProEdition")
+        XML_FAIL = false
+        loadItem(sm, "flatbedTruck.xml", "", "FS25_BoxTruck_ProEdition")
+        local sameMap = #SM_LOG
+        StoreManager.loadMapData(sm)
+        loadItem(sm, "boxTruck.xml", "", "FS25_BoxTruck_ProEdition")
+        return {sameMap, #SM_LOG} end)()''')
+    check(r[1] == 0 and r[2] == 2,
+          "SHOP-160 after a failed read later items of the mod don't try again; the next map does (%s)" % list(r.values()))
 
 
 def main():
