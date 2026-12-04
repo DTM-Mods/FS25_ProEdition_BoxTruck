@@ -14,11 +14,11 @@ local WINSTON_TILE = "WINSTON9587MODS"
 ProEditionStoreCategory.registered = false
 
 local function register(storeManager)
-    ProEditionStoreCategory.registered = true
     local xmlFile = XMLFile.load("proEditionStoreCategories", modDirectory .. "modDesc.xml")
     if xmlFile == nil then
-        return
+        return    -- not registered: the next item of this mod tries again
     end
+    ProEditionStoreCategory.registered = true
 
     local besideWinston = storeManager.categoryTypesByName ~= nil and storeManager.categoryTypesByName[WINSTON_TYPE] ~= nil
 

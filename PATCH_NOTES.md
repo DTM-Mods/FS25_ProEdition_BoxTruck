@@ -4,6 +4,11 @@
 
 # Patch notes
 
+## 1.5.4.5
+
+- Fixed: a missing curtain node (an open curtain pivot in the truck, or a gathered shape in gatheredCurtains.i3d) no longer stops the whole truck from loading; that curtain only loses its gathered look, and the log names the missing node.
+- Fixed: the "Pro Edition Trucks" shop tile is no longer missing for the rest of the map when modDesc.xml can't be read once; the next item tries again.
+
 ## 1.5.4.4
 
 - Description in GIANTS' ModHub layout (category, price, upkeep or hotkeys at the top).

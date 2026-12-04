@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>DTM Mods, PropaineX</author>
-    <version>1.5.4.4</version>
+    <version>1.5.4.5</version>
     <title>
         <en>Box Truck Pro Edition</en>
         <de>Kofferaufbau-LKW Pro Edition</de>
@@ -37,9 +37,9 @@ X = open/close rear doors (Flatbed: lower/raise the side walls or gather/spread 
 Z = open/close the selected curtain
 U = select left or right curtain
 
-Changelog 1.5.4.4:
-- Description in GIANTS' ModHub layout (category, price, upkeep or hotkeys at the top).
-- Shop images without mipmaps, as ModHub wants.]]></en>
+Changelog 1.5.4.5:
+- Fixed: a missing curtain node no longer stops the whole truck from loading; that curtain only loses its gathered look and the log names the missing node.
+- Fixed: the "Pro Edition Trucks" shop tile is no longer missing for the rest of the map when modDesc can't be read once.]]></en>
         <de><![CDATA[FH16 Box Truck
 Shopkategorie: Pro Edition Trucks
 Preis: 175.000 €
@@ -70,9 +70,9 @@ X = Hecktüren öffnen/schließen (Pritsche: Bordwände abklappen/hochklappen bz
 Z = gewählte Plane öffnen/schließen
 U = linke oder rechte Plane wählen
 
-Changelog 1.5.4.4:
-- Beschreibung im ModHub-Aufbau von GIANTS (Kategorie, Preis, Unterhalt bzw. Tasten oben).
-- Shopbilder ohne Mipmaps, wie ModHub es verlangt.]]></de>
+Changelog 1.5.4.5:
+- Behoben: Ein fehlender Planen-Node verhindert nicht mehr das Laden des ganzen LKW; nur diese Plane verliert ihre zusammengeschobene Form, und das Log nennt den fehlenden Node.
+- Behoben: Die Shop-Kachel "Pro Edition Trucks" fehlt nicht mehr für den Rest der Karte, wenn die modDesc einmal nicht gelesen werden kann.]]></de>
     </description>
     <iconFilename>icon_BoxTruck.dds</iconFilename>
     <multiplayer supported="true" />

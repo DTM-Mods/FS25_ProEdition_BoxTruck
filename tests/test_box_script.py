@@ -403,28 +403,62 @@ def test_gathered_load():
 
 def test_missing_nodes():
     lua = lua_state()
+    # pcall only in the test: a load that errors shows up as ok == false
     r = lua.eval(r'''(function()
-        local out = {}
-        for i, name in ipairs({"curtainLeftOpen", "curtainRightOpen"}) do
-            local ok, err = pcall(newTruck, {dropMapping = name})
-            out[i] = {ok, tostring(err)}
+        local function try(opts)
+            LOG = {}
+            local ok, v = pcall(newTruck, opts)
+            local warns = {}
+            for _, e in ipairs(LOG) do if e[1] == "warning" then table.insert(warns, e[2]) end end
+            local res = {ok = ok, err = ok and "" or tostring(v), warns = table.concat(warns, " | ")}
+            if ok then
+                res.left, res.right = #spec(v).gatheredNodes[1], #spec(v).gatheredNodes[2]
+                res.leftClosed, res.rightClosed = #spec(v).closedCurtainSurfaces[1], #spec(v).closedCurtainSurfaces[2]
+                local band = {}
+                for side, s in ipairs({"Left", "Right"}) do
+                    local closed = v.i3dMappings["curtain" .. s .. "Closed"]
+                    local n = closed ~= nil and findNode(closed.nodeId, "curtain" .. s .. "Band") or nil
+                    band[side] = n ~= nil and n.visible
+                end
+                res.leftBand, res.rightBand = band[1], band[2]
+                res.updates = pcall(BoxTruckBody.updateCurtainShapes, v, true)
+                res.variant = pcall(BoxTruckBody.setCurtainVariant, v, 1, 2) and pcall(BoxTruckBody.setCurtainVariant, v, 2, 3)
+            end
+            return res
         end
+        local out = {}
+        out[1] = try({dropMapping = "curtainLeftOpen"})
+        out[2] = try({dropMapping = "curtainRightOpen"})
         local full = ASSET_SPEC
         local cut = {}
         for _, g in ipairs(full) do if g.name ~= "gatheredRight3" then table.insert(cut, g) end end
         ASSET_SPEC = cut
-        local ok, err = pcall(newTruck)
+        out[3] = try(nil)
         ASSET_SPEC = full
-        out[3] = {ok, tostring(err)}
-        local fine = pcall(newTruck)
-        out[4] = {fine, ""}
+        out[4] = try(nil)
         return out end)()''')
-    rows = [(x[1], x[2]) for x in lua_list(r)]
-    check(rows[0][0] is False and "Box Truck: missing curtain open pivot" in rows[0][1]
-          and rows[1][0] is False and "Box Truck: missing curtain open pivot" in rows[1][1],
-          "BODY-405 a truck without an open curtain pivot mapping stops loading with an error (%s)" % rows[:2])
-    check(rows[2][0] is False and "Box Truck: missing gathered curtain variant" in rows[2][1] and rows[3][0] is True,
-          "BODY-405 an asset without one of the six groups stops loading with an error (%s)" % rows[2:])
+    rows = lua_list(r)
+    left, right, group, fine = rows
+    for row, s, other in ((left, "Left", "Right"), (right, "Right", "Left")):
+        check(row.ok is True, "BODY-405 a truck without curtain%sOpen still loads (%s)" % (s, row.err))
+        check("Box Truck: missing curtain open pivot 'curtain%sOpen'" % s in (row.warns or ""),
+              "BODY-405 a missing curtain%sOpen logs a warning naming it (%s)" % (s, row.warns))
+    check(left.ok is True and left.left == 0 and left.right == 3 and left.leftClosed == 0 and left.rightClosed == 9
+          and left.leftBand is True and left.rightBand is False,
+          "BODY-405 without the left pivot the left curtain's closed surfaces stay as in the i3d, the right side is set "
+          "up as usual")
+    check(right.ok is True and right.left == 3 and right.right == 0 and right.rightBand is True
+          and right.leftBand is False,
+          "BODY-405 without the right pivot the right curtain's closed surfaces stay as in the i3d, the left side is "
+          "set up as usual")
+    check(group.ok is True and "Box Truck: missing gathered curtain variant 'gatheredRight1..3'" in (group.warns or "")
+          and group.left == 3 and group.right == 0 and group.rightBand is True,
+          "BODY-405 an asset without one of the six groups still loads with a warning, only that side without "
+          "gathered shapes (%s %s)" % (group.err, group.warns))
+    check(all(x.updates is True and x.variant is True for x in (left, right, group)),
+          "BODY-405 a truck with a side left out still updates its shapes and sets variants without errors")
+    check(fine.ok is True and fine.warns == "" and fine.left == 3 and fine.right == 3,
+          "BODY-405 the complete truck loads without warnings")
 
 
 def test_hidden_surfaces():

@@ -159,8 +159,9 @@ def test_moddesc_unreadable():
         StoreManager.loadMapData(sm)
         loadItem(sm, "boxTruck.xml", "", "FS25_BoxTruck_ProEdition")
         return {sameMap, #SM_LOG} end)()''')
-    check(r[1] == 0 and r[2] == 2,
-          "SHOP-160 after a failed read later items of the mod don't try again; the next map does (%s)" % list(r.values()))
+    check(r[1] == 2 and r[2] == 2,
+          "SHOP-160 after a failed read the next item of the mod tries again and registers the tile (%s)"
+          % list(r.values()))
 
 
 def main():

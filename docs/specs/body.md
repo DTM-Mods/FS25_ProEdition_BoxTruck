@@ -55,8 +55,10 @@ shapes. The movements themselves are the animations of BOX. Its Universal Autolo
   `curtainRightOpen`), at the pivot's origin, and shows the pivot. When the truck is deleted it releases the file. If
   the file can't be loaded it logs an error and the truck has no gathered shapes.
 - **BODY-405** A truck without the i3d mapping of an open curtain pivot, or a `gatheredCurtains.i3d` without one of
-  its six groups (BOX-320), stops loading with the error "Box Truck: missing curtain open pivot" or "Box Truck:
-  missing gathered curtain variant".
+  its six groups (BOX-320), still loads: the script logs a warning that names what is missing ("Box Truck: missing
+  curtain open pivot 'curtainLeftOpen'..." or "Box Truck: missing gathered curtain variant 'gatheredRight1..3'..."),
+  that side gets no gathered shapes and its closed curtain surfaces are left as the i3d has them (BODY-410 doesn't
+  hide them), and the other side is set up as usual. Up to 1.5.4.4 the truck stopped loading with an error.
 - **BODY-410** It hides the closed curtain's cloth, inner lining, four prints, band, straps and buckles
   (`curtain<Side>Cloth`, `InnerLining`, `ProEdition`, `DesignKrone`, `DesignFSL`, `DesignGIANTS`, `Band`, `Straps`,
   `Buckles`) and the old gathered meshes (`curtain<Side>Gathered`, `curtain<Side>GatheredStraps`). The closed

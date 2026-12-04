@@ -149,38 +149,51 @@ function BoxTruckBody.loadGatheredCurtains(self)
     for sideIndex, side in ipairs({"Left", "Right"}) do
         local mapping = self.i3dMappings["curtain" .. side .. "Open"]
         local parent = mapping ~= nil and mapping.nodeId or nil
-        assert(parent ~= nil and parent ~= 0, "Box Truck: missing curtain open pivot")
-        setVisibility(parent, true)
-        local closedMapping = self.i3dMappings["curtain" .. side .. "Closed"]
-        if closedMapping ~= nil then
-            for _, suffix in ipairs({"Cloth", "InnerLining", "ProEdition", "DesignKrone", "DesignFSL", "DesignGIANTS", "Band", "Straps", "Buckles"}) do
-                local surface = findCurtainNode(closedMapping.nodeId, "curtain" .. side .. suffix)
-                if surface ~= nil then
-                    table.insert(spec.closedCurtainSurfaces[sideIndex], surface)
-                    setVisibility(surface, false)
-                end
-            end
-        end
+        local groups = {}
         for variant = 1, 3 do
-            local group = findCurtainNode(root, "gathered" .. side .. variant)
-            assert(group ~= nil, "Box Truck: missing gathered curtain variant")
-            link(parent, group)
-            setTranslation(group, 0, 0, 0)
-            spec.gatheredNodes[sideIndex][variant] = group
-            local designName = ({[2] = "ProEdition", [3] = "Krone", [4] = "FSL", [5] = "GIANTS"})[self.configurations.design8 or 1]
-            for _, name in ipairs({"ProEdition", "Krone", "FSL", "GIANTS"}) do
-                setVisibility(findCurtainNode(group, name), name == designName)
-            end
+            groups[variant] = findCurtainNode(root, "gathered" .. side .. variant)
         end
-        -- Keep original scene nodes and mapping indices intact; hide old visuals.
-        for _, name in ipairs({"curtain" .. side .. "Gathered", "curtain" .. side .. "GatheredStraps"}) do
-            local old = findCurtainNode(parent, name)
-            if old ~= nil then setVisibility(old, false) end
+        -- A missing node only costs this side its gathered shapes (the closed curtain stays as it is); the truck loads.
+        if parent == nil or parent == 0 then
+            Logging.xmlWarning(self.xmlFile, "Box Truck: missing curtain open pivot 'curtain%sOpen', the %s curtain has no gathered shapes", side, side:lower())
+        elseif groups[1] == nil or groups[2] == nil or groups[3] == nil then
+            Logging.xmlWarning(self.xmlFile, "Box Truck: missing gathered curtain variant 'gathered%s1..3' in gatheredCurtains.i3d, the %s curtain has no gathered shapes", side, side:lower())
+        else
+            BoxTruckBody.linkGatheredCurtains(self, spec, sideIndex, side, parent, groups)
         end
-        BoxTruckBody.setCurtainVariant(self, sideIndex, 1)
     end
     delete(root)
     BoxTruckBody.updateCurtainShapes(self, true)
+end
+
+function BoxTruckBody.linkGatheredCurtains(self, spec, sideIndex, side, parent, groups)
+    setVisibility(parent, true)
+    local closedMapping = self.i3dMappings["curtain" .. side .. "Closed"]
+    if closedMapping ~= nil then
+        for _, suffix in ipairs({"Cloth", "InnerLining", "ProEdition", "DesignKrone", "DesignFSL", "DesignGIANTS", "Band", "Straps", "Buckles"}) do
+            local surface = findCurtainNode(closedMapping.nodeId, "curtain" .. side .. suffix)
+            if surface ~= nil then
+                table.insert(spec.closedCurtainSurfaces[sideIndex], surface)
+                setVisibility(surface, false)
+            end
+        end
+    end
+    for variant = 1, 3 do
+        local group = groups[variant]
+        link(parent, group)
+        setTranslation(group, 0, 0, 0)
+        spec.gatheredNodes[sideIndex][variant] = group
+        local designName = ({[2] = "ProEdition", [3] = "Krone", [4] = "FSL", [5] = "GIANTS"})[self.configurations.design8 or 1]
+        for _, name in ipairs({"ProEdition", "Krone", "FSL", "GIANTS"}) do
+            setVisibility(findCurtainNode(group, name), name == designName)
+        end
+    end
+    -- Keep original scene nodes and mapping indices intact; hide old visuals.
+    for _, name in ipairs({"curtain" .. side .. "Gathered", "curtain" .. side .. "GatheredStraps"}) do
+        local old = findCurtainNode(parent, name)
+        if old ~= nil then setVisibility(old, false) end
+    end
+    BoxTruckBody.setCurtainVariant(self, sideIndex, 1)
 end
 
 function BoxTruckBody:onDelete()
