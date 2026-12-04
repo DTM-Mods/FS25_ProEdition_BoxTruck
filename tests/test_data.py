@@ -177,6 +177,45 @@ def test_no_modder_names():
         check(not any(name in t for t in texts), "MOD-250 no '%s' in the player's texts" % name)
 
 
+def modhub_block(sheet, heading):
+    m = re.search(r"(?ms)^## %s\n```text\n(.*?)\n```" % re.escape(heading), sheet)
+    return m.group(1).strip() if m else None
+
+
+def test_docs_modhub():
+    sheet = read("modhub/README.md").replace("\r\n", "\n")
+    m = re.search(r"(?m)^\| Version \| ((?:`\d+` ?)+)\|", sheet)
+    boxes = re.findall(r"`(\d+)`", m.group(1)) if m else []
+    version = MD.findtext("version")
+    check(".".join(boxes) == version, "MOD-400 the ModHub sheet's version %s is modDesc's %s" % (boxes, version))
+    for lang, heading, text in (("en", "Description English", en(MD.find("description"))),
+                                ("de", "Description German", de(MD.find("description")))):
+        want = "\n\n".join(text.strip().split("\n\n")[:-1]).strip()
+        check(modhub_block(sheet, heading) == want,
+              "MOD-400 the ModHub sheet's %s description is modDesc's without the changelog" % lang)
+
+
+def test_docs_readme():
+    readme = read("README.md").replace("\r\n", "\n")
+    player, _, developer = readme.partition("<details>")
+    section = MD.find("storeCategories/storeType")
+    cat = MD.find("storeCategories/storeCategory")
+    shop_path = "**%s > %s**" % (section.get("title"), cat.get("title"))
+    check(shop_path == "**Pro Edition > Pro Edition Trucks**" and shop_path in player,
+          "MOD-410 the README names the shop path %s" % shop_path)
+    check("PropaineX Pro Edition" not in readme, "MOD-410 the README names no 'PropaineX Pro Edition' shop section")
+    prices = "Price ${:,} (Box Truck) or ${:,} (Flatbed Truck)".format(
+        int(BOX.findtext("storeData/price")), int(FLAT.findtext("storeData/price")))
+    check(prices in player, "MOD-410 the README gives both prices: '%s'" % prices)
+    check("Left Alt" not in readme, "MOD-410 the README gives the tailgate no key of its own (no Left Alt + T)")
+    tailgate = [line for line in player.splitlines() if "tailgate" in line]
+    check(len(tailgate) == 1 and "with the side walls on **X**" in tailgate[0],
+          "MOD-410 the README's tailgate moves with the side walls on X (%s)" % tailgate)
+    ual = [line for line in developer.splitlines() if "Universal Autoload" in line and "loading area" in line]
+    check(len(ual) == 1 and "on every load" in ual[0] and "only when no saved" not in developer,
+          "MOD-410 the README's developer notes set Universal Autoload's area on every load (%s)" % ual)
+
+
 def all_files_named():
     refs = set()
     refs.add(MD.findtext("iconFilename"))

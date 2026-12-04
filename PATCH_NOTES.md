@@ -11,7 +11,7 @@
 
 ## 1.5.4.4
 
-- Description in GIANTS' ModHub layout (category, price, upkeep or hotkeys at the top).
+- Description in GIANTS' ModHub layout (category, price, power and top speed of each truck at the top).
 - Shop images without mipmaps, as ModHub wants.
 
 ## 1.5.4.3

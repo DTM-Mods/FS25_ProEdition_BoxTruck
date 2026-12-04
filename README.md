@@ -27,7 +27,7 @@
   <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/features.jpg" alt="Features" width="100%">
 </p>
 
-Two trucks in the shop under **PropaineX Pro Edition > Pro Edition Trucks**, both on the game's own Volvo FH16 8x4 Tag cab and chassis, with four engines (FH425 City Hauler, FH515 Regional Hauler, FH585 Long Hauler, FH600 Heavy Hauler, 425 to 600 hp).
+Two trucks in the shop under **Pro Edition > Pro Edition Trucks**, both on the game's own Volvo FH16 8x4 Tag cab and chassis, with four engines (FH425 City Hauler, FH515 Regional Hauler, FH585 Long Hauler, FH600 Heavy Hauler, 425 to 600 hp).
 
 **Box Truck**: a curtain-sider for hauling pallets, in the style of the Krone ProfiLiner.
 
@@ -40,10 +40,10 @@ Two trucks in the shop under **PropaineX Pro Edition > Pro Edition Trucks**, bot
 **Flatbed Truck**: a 6.85 x 2.55 m deck with side walls or sliding stakes (shop choice).
 
 - **X** folds the side boards down, or pairs the stakes on both sides
-- Side-wall version: a stainless tailgate on **Left Alt + T**
+- Side-wall version: a stainless tailgate that opens and closes with the side walls on **X**
 - Nine tension belts; works with Universal Autoload (2.44 m between the stakes, so euro pallets fit 2 across sideways)
 
-Price $175,000, top speed 90 km/h. Works in multiplayer. All controls can be changed in the controls menu.
+Price $175,000 (Box Truck) or $155,000 (Flatbed Truck), top speed 90 km/h. Works in multiplayer. All controls can be changed in the controls menu.
 
 See [PATCH_NOTES.md](PATCH_NOTES.md) for the changes in each version.
 
@@ -62,24 +62,20 @@ MIT, see [LICENSE](LICENSE). It covers only PropaineX's own work: the models, te
 <details>
 <summary><b>For developers</b>: files, building and tests</summary>
 
-### Working source: 1.4.0.0 — Flatbed Truck Pro Edition
+### Flatbed Truck Pro Edition (added in 1.4.0.0)
 
-The flatbed is integrated as a separate shop vehicle beside the Box Truck, under
-**PropaineX Pro Edition > Pro Edition Trucks**. This source build is **untested
-in game**, and has not been packaged or uploaded.
+The flatbed is a separate shop vehicle beside the Box Truck, under
+**Pro Edition > Pro Edition Trucks**.
 
 - Same Volvo FH16 8x4 Tag cab, engine and color options; Aero Parts defaults to None.
 - Shop choice: side walls or sliding stakes. **X** folds the side boards outward/down or pairs the alternating stakes on both sides using the native Fliegl-style 0.7-second setup.
-- Side-wall version only: 30 cm diamond-pattern stainless tailgate, controlled independently by **Left Alt + T**.
+- Side-wall version only: 30 cm diamond-pattern stainless tailgate; it opens and closes with the side walls on **X** (no key of its own since 1.4.0.1).
 - Nine tension belts, body collisions, rear light controls, centered rear plate mount and the approved striped round underrun tube.
-- Optional Universal Autoload retains its own shop menu and **Shift + R** controls. Its fallback area is added only when no saved config exists: 2.44 m clear width between the stakes (same as the Krone ProfiLiner, so euro pallets fit 2 across sideways), 6.70 m length, floor at root y1.625, height2.20 m.
-- Tailgate save/network state is implemented; native Foldable handles the side animation state. Existing Box Truck runtime files are preserved.
+- Optional Universal Autoload retains its own shop menu and **Shift + R** controls. The truck sets its loading area on every load, replacing any saved one (since 1.5.3.0): 2.44 m clear width between the stakes (same as the Krone ProfiLiner, so euro pallets fit 2 across sideways), 6.70 m length, floor at root y 1.625, height 2.20 m.
+- The game's Foldable specialization moves the side walls, the tailgate and the stakes and keeps their state in saves and in multiplayer.
 
-Source, reference, localization, belt-anchor, tailgate network/save and existing
-Box Truck regression checks pass. GIANTS Editor loaded the saved asset and
-resolved all 363 flatbed mappings and 13 lamp color channels. Purchase, driving,
-real loading/collisions, nighttime lighting and live multiplayer remain untested.
-No special milk-pallet spacing override is applied.
+GIANTS Editor loaded the saved asset and resolved all 363 flatbed mappings and
+13 lamp color channels. No special milk-pallet spacing override is applied.
 
 Runtime files: `flatbedTruck.xml`, `flatbedTruck.i3d` and `scripts/FlatbedBody.lua`.
 Build/check instructions: `source/flatbed_runtime/README.md`; player notes:
@@ -91,7 +87,7 @@ October 27, 2026: the curtain, banner, bottom reinforcement band, straps and buc
 
 Lua and asset regressions, hardware attachment checks, all 347 node mappings, and package verification pass. GIANTS Editor previews verify closed, intermediate and gathered positions. Full vehicle gameplay and multiplayer rendering remain untested.
 
-Local testing ZIP: `FarmingSimulator2025/Local_testing/FS25_BoxTruck_ProEdition.zip` ? 21 runtime files, 64,537,218 bytes. SHA-256: `d987e511b2e3b7d352ced84261cc2631b47a262d482497be91c33071009b46ee`. The identical ZIP was delivered to remote `/testing` and passed full SHA-256 readback. Delivery is recorded in `chat_history/2026-10-27_1.3.0.4_testing_release.md`.
+Local testing ZIP: `FarmingSimulator2025/Local_testing/FS25_BoxTruck_ProEdition.zip`: 21 runtime files, 64,537,218 bytes. SHA-256: `d987e511b2e3b7d352ced84261cc2631b47a262d482497be91c33071009b46ee`. The identical ZIP was delivered to remote `/testing` and passed full SHA-256 readback. Delivery is recorded in `chat_history/2026-10-27_1.3.0.4_testing_release.md`.
 
 Finished animated preview: `previews/curtain_straps_motion_v2/curtain_straps_open_close_loop.gif`. Implementation notes: `chat_history/2026-10-27_curtain_shape_motion.md` and `chat_history/2026-10-27_moving_curtain_straps.md`.
 
@@ -115,7 +111,7 @@ The chassis center of mass is now `0 0.8464 0.6`.
 
 All 347 vehicle node mappings resolve. The Lua regression checks pass for random selection, server authority, event serialization, late joining, save/restore, legacy saves, all curtain designs, cleanup, mesh indices, and white linings. Packaging checks verify ZIP CRC, runtime references, and every member against source. GIANTS Editor previously loaded and displayed the integrated asset.
 
-In-game animation/performance and an actual multiplayer session still need testing. Run `python -I source/test_gathered_runtime.py` with Lupa installed in `.local/lua-test-runtime` to repeat the mocked engine/network checks.
+Offline tests: `python tests/run_all.py` (needs `pip install lupa`) runs the mod's data checks and its three scripts in Lua 5.1 against the requirements in `docs/specs/`; CI runs the same tests and the spec check on every push.
 
 See [implementation notes](chat_history/2026-10-26_random_gathered_curtains.md), [testing release](chat_history/2026-10-26_1.3.0.0_testing_release.md), and [incoming delivery](chat_history/2026-10-26_incoming_release.md). These supersede older session status statements.
 
@@ -130,7 +126,7 @@ See [implementation notes](chat_history/2026-10-26_random_gathered_curtains.md),
 - `reference_*.md` - measurements taken from other trucks (reference only, nothing copied).
 - `chat_history/` - session notes.
 
-Repository: `PropaineX/FS25_ProEdition_BoxTruck`. The truck uses the GIANTS FH16 base-game chassis and cab.
+Repository: `DTM-Mods/FS25_ProEdition_BoxTruck`. The truck uses the GIANTS FH16 base-game chassis and cab.
 
 </details>
 

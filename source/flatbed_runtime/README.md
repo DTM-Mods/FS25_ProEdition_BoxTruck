@@ -1,4 +1,4 @@
-# Flatbed runtime ? source build 1.4.0.0
+# Flatbed runtime: source build 1.4.0.0
 
 The flatbed is integrated into the mod, not just a preview fragment. Root
 flatbedTruck.xml is registered as a second store item. Its separate flatbedPro
@@ -9,12 +9,12 @@ FlatbedBody, and never runs BoxTruckBody.
 
 - Native folding configuration is the shop's Body sides selector: Side walls or Sliding stakes.
 - X: outward folding boards (1.5 seconds) or alternating stake slides (0.7 seconds).
-- Left Alt + T: independent tailgate (1.2 seconds), on the side-wall configuration only.
+- Tailgate (1.2 seconds), on the side-wall configuration only: it moves with the side walls on X (its own Left Alt + T key was dropped in 1.4.0.1).
 - Nine belt pairs and activation trigger; 29 collision shapes with configuration-specific side collisions.
 - Native running/brake/indicator/reverse-light controls, with 13 per-vertex lens colors. Existing rear real-light helpers retained; original rear donor lens meshes hidden.
 - Full-width striped tube uses the native vehicleShader reflector variation. Metal panels use brushed silver details.
-- UAL is optional. FlatbedBody:onPreLoad supplies defaults only if the vehicle has no existing configuration group, preserving shop/user choices. Area width2.44 (ProfiLiner load width),length6.70,height2.20,offset0/1.625/-1.925. Width fits between stakes. No curtain behavior or global pallet-spacing override.
-- Tailgate server receives target requests, uses its own current phase, broadcasts phase/target; joining clients preserve direction. Saves retain the target endpoint. Native Foldable handles the side state.
+- UAL is optional. FlatbedBody:onPreLoad replaces the truck's Universal Autoload entry on every load (since 1.5.3.0), so an older saved area can't stay. Area width2.44 (ProfiLiner load width),length6.70,height2.20,offset0/1.625/-1.925. Width fits between stakes. No curtain behavior or global pallet-spacing override.
+- Native Foldable handles the side walls, the tailgate and the stakes, their saves and multiplayer.
 
 ## Build pipeline
 
@@ -25,8 +25,7 @@ FlatbedBody, and never runs BoxTruckBody.
 4. python -I source/flatbed_runtime/build_vehicle.py writes root flatbedTruck.i3d, .shapes and .xml. Rebuilds mappings against the actual saved hierarchy, normalizes belt transforms, applies brushed metal materials and writes configs/animations/lighting.
 4b. python -I source/flatbed_runtime/add_tire_options.py adds the 13 off-road single-tire shop options (flatbed only; re-runnable). Must run again after every build_vehicle.py.
 5. python -I source/flatbed_runtime/validate_source.py checks runtime references and membership WITHOUT making a ZIP.
-6. python -I source/flatbed_runtime/test_flatbed_runtime.py executes actual Lua state/event logic and installed native Foldable reversal logic with .local/lua-test-runtime (unsandboxed read access may be needed).
-7. python -I source/test_gathered_runtime.py runs the existing Box Truck regressions.
+6. python tests/run_all.py runs the offline tests of both trucks and the shop tile (docs/specs; needs pip install lupa).
 
 prepare_editor_check.py creates a private runtime-check copy and an XML-driven
 renderer check; check_editor*.ps1 captures poses. These checks are not a shop

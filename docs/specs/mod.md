@@ -41,7 +41,9 @@ for their own shop tile.
   on the Flatbed side walls or stakes), Z (open or close the selected curtain) and U (select the left or right
   curtain).
 - **MOD-230** The load space is about 6.8 x 2.48 m with 2.55 m inside height on the Box Truck, and the Flatbed's deck
-  is 6.85 x 2.55 m, as the description says (the size of the models is only in the binary `.shapes` files). [manual]
+  is 6.85 x 2.55 m, as the description says (the size of the models is only in the binary `.shapes` files). These are
+  the inside of the box; Universal Autoload's loading area (UAL-040) is a little smaller on purpose and is not what
+  the description gives. [manual]
 - **MOD-240** Both descriptions end with the changelog of the current version: the last paragraph starts with
   "Changelog <version>:" for the version in modDesc.xml.
 - **MOD-250** No modder name (PropaineX, Fennell) appears in the title, the descriptions, the texts, the shop
@@ -55,3 +57,12 @@ for their own shop tile.
   in the mod and is shipped: the three i3d files and their `.shapes` files, the textures, the curtain shader
   `shaders/curtainShapeShader.xml`, the shop images, the icon and the three scripts.
 - **MOD-330** Every `.dds` the mod ships is block-compressed (DXT1, DXT5 or a DX10 header), not raw RGBA.
+
+## Documentation (not in the zip)
+- **MOD-400** The ModHub upload sheet `modhub/README.md` gives the version of modDesc.xml (its Version field, one box
+  per number), and its English and German descriptions are modDesc's descriptions without the changelog paragraph.
+- **MOD-410** The README's player section says what the mod does now: the shop path "Pro Edition > Pro Edition
+  Trucks" (SHOP-010; there is no "PropaineX Pro Edition" section), the price of each truck (STORE-030, STORE-110)
+  and the Flatbed's tailgate moving with the side walls on X (no key of its own since 1.4.0.1, FLAT-020); its
+  developer section says Universal Autoload's loading area is set on every load (UAL-020), not only without a saved
+  one.

@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | Box Truck Pro Edition |
 | Title German | Kofferaufbau-LKW Pro Edition |
 | Title French | Camion caisse Pro Edition |
-| Version | `1` `5` `4` `1` |
+| Version | `1` `5` `4` `5` |
 | Author | DTM Mods, PropaineX |
 | Manufacturer | Volvo |
 | Category 1 | Drivables > Trucks |
