@@ -1,0 +1,13 @@
+{
+  "mappings": 368,
+  "animations": {
+    "dumpTipBack": 302,
+    "dumpTipLeft": 302,
+    "dumpTipRight": 302
+  },
+  "fill_unit_bulk_index": 4,
+  "prices": [
+    175000,
+    181000
+  ]
+}

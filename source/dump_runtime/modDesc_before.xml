@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="116">
+    <author>DTM Mods, PropaineX</author>
+    <version>1.5.4.5</version>
+    <title>
+        <en>Box Truck Pro Edition</en>
+        <de>Kofferaufbau-LKW Pro Edition</de>
+    </title>
+    <description>
+        <en><![CDATA[FH16 Box Truck
+Category: Pro Edition Trucks
+Price: $175,000
+Power: 425 - 600 hp
+Max. speed: 90 kph
+
+Flatbed Truck Pro Edition
+Category: Pro Edition Trucks
+Price: $155,000
+Power: 425 - 600 hp
+Max. speed: 90 kph
+
+Volvo FH16 8x4 with a curtain-sider body for hauling pallets.
+
+- Curtain-sider in the style of the Krone ProfiLiner: the curtain gathers at the rear, the side boards fold away
+  and the posts slide back
+- Rear barn doors
+- 9 tension belts across the load floor
+- Load space about 6.8 x 2.48 m, 2.55 m inside height
+- Four engines: FH425 City Hauler, FH515 Regional Hauler, FH585 Long Hauler, FH600 Heavy Hauler
+- Plain white paint option that matches the body
+- Curtain designs: plain white, ProEdition, Krone, Farming Simulator League, GIANTS
+
+Flatbed Truck: the same FH16 8x4 with a 6.85 x 2.55 m wooden deck, side walls or sliding stakes and 9 tension belts.
+
+Controls (can be changed in the controls menu):
+X = open/close rear doors (Flatbed: lower/raise the side walls or gather/spread the stakes)
+Z = open/close the selected curtain
+U = select left or right curtain
+
+Changelog 1.5.4.5:
+- Fixed: a missing curtain node no longer stops the whole truck from loading; that curtain only loses its gathered look and the log names the missing node.
+- Fixed: the "Pro Edition Trucks" shop tile is no longer missing for the rest of the map when modDesc can't be read once.]]></en>
+        <de><![CDATA[FH16 Box Truck
+Shopkategorie: Pro Edition Trucks
+Preis: 175.000 €
+Leistung: 425 - 600 PS
+Höchstgeschwindigkeit: 90 km/h
+
+Flatbed Truck Pro Edition
+Shopkategorie: Pro Edition Trucks
+Preis: 155.000 €
+Leistung: 425 - 600 PS
+Höchstgeschwindigkeit: 90 km/h
+
+Volvo FH16 8x4 mit Planenaufbau für den Palettentransport.
+
+- Planenaufbau wie beim Krone ProfiLiner: die Plane rafft sich hinten zusammen, die Seitenbretter klappen weg
+  und die Rungen fahren nach hinten
+- Hecktüren
+- 9 Spanngurte über die Ladefläche
+- Ladefläche ca. 6,8 x 2,48 m, 2,55 m Innenhöhe
+- Vier Motoren: FH425 City Hauler, FH515 Regional Hauler, FH585 Long Hauler, FH600 Heavy Hauler
+- Weiße Lackierung ohne Metallic, passend zum Aufbau
+- Planendesigns: Weiß, ProEdition, Krone, Farming Simulator League, GIANTS
+
+Pritschen-LKW (Flatbed Truck): derselbe FH16 8x4 mit 6,85 x 2,55 m Holzboden, Bordwänden oder verschiebbaren Rungen und 9 Spanngurten.
+
+Steuerung (im Steuerungsmenü änderbar):
+X = Hecktüren öffnen/schließen (Pritsche: Bordwände abklappen/hochklappen bzw. Rungen zusammenschieben/auseinanderziehen)
+Z = gewählte Plane öffnen/schließen
+U = linke oder rechte Plane wählen
+
+Changelog 1.5.4.5:
+- Behoben: Ein fehlender Planen-Node verhindert nicht mehr das Laden des ganzen LKW; nur diese Plane verliert ihre zusammengeschobene Form, und das Log nennt den fehlenden Node.
+- Behoben: Die Shop-Kachel "Pro Edition Trucks" fehlt nicht mehr für den Rest der Karte, wenn die modDesc einmal nicht gelesen werden kann.]]></de>
+    </description>
+    <iconFilename>icon_BoxTruck.dds</iconFilename>
+    <multiplayer supported="true" />
+
+    <extraSourceFiles>
+        <sourceFile filename="scripts/ProEditionStoreCategory.lua" />
+    </extraSourceFiles>
+
+    <specializations>
+        <specialization name="boxTruckBody" className="BoxTruckBody" filename="scripts/BoxTruckBody.lua" />
+        <specialization name="flatbedBody" className="FlatbedBody" filename="scripts/FlatbedBody.lua" />
+    </specializations>
+
+    <vehicleTypes>
+        <type name="boxTruckPro" parent="tractor" className="Vehicle" filename="$dataS/scripts/vehicles/Vehicle.lua">
+            <specialization name="tensionBelts" />
+            <specialization name="boxTruckBody" />
+        </type>
+        <type name="flatbedPro" parent="tractor" className="Vehicle" filename="$dataS/scripts/vehicles/Vehicle.lua">
+            <specialization name="tensionBelts" />
+            <specialization name="foldable" />
+            <specialization name="flatbedBody" />
+        </type>
+    </vehicleTypes>
+
+    <storeItems>
+        <storeItem xmlFilename="boxTruck.xml" />
+        <storeItem xmlFilename="flatbedTruck.xml" />
+    </storeItems>
+
+    <!-- own shop section (heading) with one tile for the Pro Edition trucks -->
+    <storeCategories>
+        <storeType name="PROPAINEX" title="Pro Edition" insertAfter="DRIVABLES"/>
+        <storeCategory type="PROPAINEX" name="PROEDITIONTRUCKS" title="Pro Edition Trucks" image="store_boxTruck.dds"/>
+    </storeCategories>
+
+    <l10n>
+        <text name="configuration_flatbedSides"><en>Body sides</en><de>Aufbau</de></text>
+        <text name="configuration_flatbedBoards"><en>Side walls</en><de>Bordwände</de></text>
+        <text name="configuration_flatbedStakes"><en>Sliding stakes</en><de>Verschiebbare Rungen</de></text>
+        <text name="action_flatbedLowerBoards"><en>Lower side walls</en><de>Bordwände abklappen</de></text>
+        <text name="action_flatbedRaiseBoards"><en>Raise side walls</en><de>Bordwände hochklappen</de></text>
+        <text name="action_flatbedGatherStakes"><en>Gather stakes</en><de>Rungen zusammenschieben</de></text>
+        <text name="action_flatbedSpreadStakes"><en>Spread stakes</en><de>Rungen auseinanderziehen</de></text>
+        <text name="action_boxTruckOpenRearDoors"><en>Open rear doors</en><de>Hecktüren öffnen</de></text>
+        <text name="action_boxTruckCloseRearDoors"><en>Close rear doors</en><de>Hecktüren schließen</de></text>
+        <text name="action_boxTruckOpenCurtainLeft"><en>Open left curtain</en><de>Linke Plane öffnen</de></text>
+        <text name="action_boxTruckCloseCurtainLeft"><en>Close left curtain</en><de>Linke Plane schließen</de></text>
+        <text name="action_boxTruckOpenCurtainRight"><en>Open right curtain</en><de>Rechte Plane öffnen</de></text>
+        <text name="action_boxTruckCloseCurtainRight"><en>Close right curtain</en><de>Rechte Plane schließen</de></text>
+        <text name="action_boxTruckSelectCurtainLeft"><en>Select left curtain</en><de>Linke Plane wählen</de></text>
+        <text name="action_boxTruckSelectCurtainRight"><en>Select right curtain</en><de>Rechte Plane wählen</de></text>
+        <text name="configuration_boxCurtainDesign"><en>Curtain design</en><de>Planendesign</de></text>
+        <text name="configuration_boxCurtainFSL"><en>Farming Simulator League</en><de>Farming Simulator League</de></text>
+        <text name="configuration_boxCurtainPlain"><en>Plain white</en><de>Weiß ohne Druck</de></text>
+        <text name="configuration_colorBoxWhite"><en>White (body)</en><de>Weiß (Aufbau)</de></text>
+    </l10n>
+</modDesc>

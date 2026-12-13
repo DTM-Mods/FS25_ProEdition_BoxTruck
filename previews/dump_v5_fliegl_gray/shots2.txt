@@ -1,0 +1,6 @@
+C1_zinc_with_asw271|loadDump("C:/Users/groov/GE_work/dump_v5/dump_v5_C.i3d"); source("C:/Users/groov/GE_work/dump_v5/aswfix.lua"); dpose('std','rest',0); bview(7,8,-17,-2.6,1.6,-1.5,40)
+C2_zinc_closeup|dpose('std','rest',0); bview(9,3.2,-9,1.0,1.9,-2.0,30)
+C3_zinc_tip_rear|dpose('std','rear',50); bview(9,2.6,-6,0,2.4,-0.8,34)
+D1_silver_with_asw271|loadDump("C:/Users/groov/GE_work/dump_v5/dump_v5_D.i3d"); dpose('std','rest',0); bview(7,8,-17,-2.6,1.6,-1.5,40)
+D2_silver_closeup|dpose('std','rest',0); bview(9,3.2,-9,1.0,1.9,-2.0,30)
+D3_silver_tip_rear|dpose('std','rear',50); bview(9,2.6,-6,0,2.4,-0.8,34)

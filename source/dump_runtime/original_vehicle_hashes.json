@@ -1,0 +1,11 @@
+{
+  "boxTruck.xml": "4d7431e5ec4d96ee324f8c69db96f07994546c6e2c38e585d26b14725fb37bf0",
+  "boxTruck.i3d": "49c9c5cda6a4111fe8fd2f0194f54a90ab40732cbfb92bcc9ff7ff891a32e0d0",
+  "boxTruck.i3d.shapes": "97bf5eb575618fa3b842730cd234de4cf96cab682e268d418e501b9e965e94b8",
+  "flatbedTruck.xml": "4a6996132c5dcc950e33996799c655f4deb0b6b27d51aa1b45d5d9a9720011e1",
+  "flatbedTruck.i3d": "06520dc0bede8ba3eaaf3978171c794713e7f275f5d2ae594ddd73aaee43e6ae",
+  "flatbedTruck.i3d.shapes": "9b99a4ae26650b743e5896928d1496e17d51f96dba8508f60b3d43ffdb473f01",
+  "scripts/BoxTruckBody.lua": "bc9f1349705adcd23f5ff11445fea9354555540b628281726e1fef1c88ee75f3",
+  "scripts/FlatbedBody.lua": "36b7925da367771a2db97b1ec17a7f2d08b4f864716f90e48f8ab1088da84516",
+  "scripts/ProEditionStoreCategory.lua": "f229fb76d1d51c469fd9bba0c18d29f9512fe97dd4e128ab5be13eafe57870fc"
+}

@@ -1,6 +1,6 @@
 # Mod package (MOD)
-What modDesc.xml tells the game about the mod and what the built zip contains. The mod adds two trucks on the
-game's Volvo FH16 8x4 Tag, a curtain-sider (Box Truck) and a flatbed, with two small specializations and a script
+What modDesc.xml tells the game about the mod and what the built zip contains. The mod adds three trucks on the
+game's Volvo FH16 8x4 Tag, a curtain-sider (Box Truck) and a flatbed and a dump truck, with three small specializations and a script
 for their own shop tile.
 
 ## modDesc
@@ -10,22 +10,22 @@ for their own shop tile.
 - **MOD-030** The mod declares multiplayer support (`<multiplayer supported="true">`), so it runs on a dedicated
   server.
 - **MOD-040** The mod icon is `icon_BoxTruck.dds`: 512x512, DXT1, without mipmaps.
-- **MOD-050** The mod adds exactly two store items, in this order: `boxTruck.xml` (Box Truck) and `flatbedTruck.xml`
-  (Flatbed Truck).
-- **MOD-060** The mod loads `scripts/ProEditionStoreCategory.lua` as an extra source file and registers two
+- **MOD-050** The mod adds exactly three store items, in this order: `boxTruck.xml` (Box Truck) and `flatbedTruck.xml`
+  (Flatbed Truck), then `dumpTruck.xml` (Dump Truck).
+- **MOD-060** The mod loads `scripts/ProEditionStoreCategory.lua` as an extra source file and registers three
   specializations: `boxTruckBody` (class `BoxTruckBody` from `scripts/BoxTruckBody.lua`) and `flatbedBody` (class
-  `FlatbedBody` from `scripts/FlatbedBody.lua`).
-- **MOD-070** The mod registers two vehicle types, both the game's `tractor` type (class Vehicle from
+  `FlatbedBody` from `scripts/FlatbedBody.lua`), plus `dumpTruckBody` (class `DumpTruckBody` from `scripts/DumpTruckBody.lua`).
+- **MOD-070** The mod registers three vehicle types, inheriting the game's `tractor` type (class Vehicle from
   `$dataS/scripts/vehicles/Vehicle.lua`): `boxTruckPro` with `tensionBelts` and `boxTruckBody`, and `flatbedPro`
   with `tensionBelts`, `foldable` and `flatbedBody`. `boxTruck.xml` uses `boxTruckPro`, `flatbedTruck.xml` uses
-  `flatbedPro`.
+  `flatbedPro`. `dumpTruckPro` adds `fillVolume`, `dischargeable`, `trailer` and `dumpTruckBody`; its inherited fuel fill units keep their original indices.
 - **MOD-080** The mod brings no input bindings, actions or console commands of its own: its keys are game actions
   (BODY-100, FLAT-110).
 
 ## Texts
-- **MOD-100** modDesc.xml holds 19 texts, each in English and German. Every `$l10n_` text the vehicle XMLs use and
+- **MOD-100** modDesc.xml holds 23 texts, each in English and German. Every `$l10n_` text the vehicle XMLs use and
   every text the scripts ask `g_i18n` for is either one of them or the game's own (`configuration_`, `function_`,
-  `typeDesc_`, `unit_`, `info_`, `ui_` texts the game has), and each of the 19 is used by a vehicle XML or a script.
+  `typeDesc_`, `unit_`, `info_`, `ui_` texts the game has), and each of the 23 is used by a vehicle XML or a script.
 
 ## Description
 - **MOD-200** The English and the German description start with GIANTS' template for each truck, the Box Truck first

@@ -1,0 +1,20 @@
+{
+  "protected_meshes": 12,
+  "changed_protected_meshes": [],
+  "rig": {
+    "L": {
+      "hinge_height": 2.65,
+      "door_min_y": 1.56,
+      "door_max_y": 2.682,
+      "upper_fixed_at_30_and_60_degrees": true
+    },
+    "R": {
+      "hinge_height": 2.65,
+      "door_min_y": 1.56,
+      "door_max_y": 2.682,
+      "upper_fixed_at_30_and_60_degrees": true
+    }
+  },
+  "errors": [],
+  "scope": "Large side-wall split only; small full-taper body, both tailgates, ram and frame protected."
+}

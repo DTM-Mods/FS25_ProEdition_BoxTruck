@@ -1,0 +1,5 @@
+source('C:/Users/groov/OneDrive/Documents/My Games/FarmingSimulator2025/MOD PROJECTS/FS25_BoxTruck/previews/dump_v5_fliegl_gray/swap.lua')
+source('C:/Users/groov/GE_work/baseChassis/v3/fix.lua')
+source('C:/Users/groov/OneDrive/Documents/My Games/FarmingSimulator2025/MOD PROJECTS/FS25_BoxTruck/previews/dump_v5_fliegl_gray/aswfix.lua')
+setVisibility(DUMP,false)
+bview(-.4,4.5,-8,-5.6,2,-1.5,34)

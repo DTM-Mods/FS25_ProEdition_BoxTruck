@@ -65,15 +65,16 @@ def test_moddesc():
     check(icon == "icon_BoxTruck.dds", "MOD-040 the mod icon is icon_BoxTruck.dds")
     check(shipped(icon) and dds(icon)[:4] == (512, 512, 0, b"DXT1"), "MOD-040 the icon is 512x512 DXT1 without mipmaps")
     items = [e.get("xmlFilename") for e in MD.iter("storeItem")]
-    check(items == ["boxTruck.xml", "flatbedTruck.xml"], "MOD-050 two store items: boxTruck.xml, flatbedTruck.xml")
+    check(items == ["boxTruck.xml", "flatbedTruck.xml", "dumpTruck.xml"], "MOD-050 three store items: Box, Flatbed, Dump")
     check([s.get("filename") for s in MD.iter("sourceFile")] == ["scripts/ProEditionStoreCategory.lua"],
           "MOD-060 the extra source file is scripts/ProEditionStoreCategory.lua")
     specs = [s.attrib for s in MD.findall("specializations/specialization")]
     check(specs == [{"name": "boxTruckBody", "className": "BoxTruckBody", "filename": "scripts/BoxTruckBody.lua"},
-                    {"name": "flatbedBody", "className": "FlatbedBody", "filename": "scripts/FlatbedBody.lua"}],
-          "MOD-060 the specializations boxTruckBody and flatbedBody")
+                    {"name": "flatbedBody", "className": "FlatbedBody", "filename": "scripts/FlatbedBody.lua"},
+                    {"name": "dumpTruckBody", "className": "DumpTruckBody", "filename": "scripts/DumpTruckBody.lua"}],
+          "MOD-060 the three truck body specializations")
     types = {t.get("name"): t for t in MD.findall("vehicleTypes/type")}
-    check(sorted(types) == ["boxTruckPro", "flatbedPro"], "MOD-070 two vehicle types")
+    check(sorted(types) == ["boxTruckPro", "dumpTruckPro", "flatbedPro"], "MOD-070 three vehicle types")
     for name, want in (("boxTruckPro", ["tensionBelts", "boxTruckBody"]),
                        ("flatbedPro", ["tensionBelts", "foldable", "flatbedBody"])):
         t = types.get(name)
@@ -99,10 +100,10 @@ GAME_PREFIXES = ("configuration_", "function_", "typeDesc_", "unit_", "info_", "
 
 def test_texts():
     names = [t.get("name") for t in MD.iter("text")]
-    check(len(names) == 19 and len(set(names)) == 19, "MOD-100 modDesc holds 19 texts")
+    check(len(names) == 23 and len(set(names)) == 23, "MOD-100 modDesc holds 23 texts")
     check(all(EN[n] and DE[n] for n in names), "MOD-100 every text has English and German")
     used = set()
-    for f in ("boxTruck.xml", "flatbedTruck.xml"):
+    for f in ("boxTruck.xml", "flatbedTruck.xml", "dumpTruck.xml"):
         used |= set(re.findall(r"\$l10n_(\w+)", read(f)))
     for f in ("scripts/BoxTruckBody.lua", "scripts/FlatbedBody.lua", "scripts/ProEditionStoreCategory.lua"):
         src = code(f)
@@ -304,9 +305,8 @@ def test_store():
               and sd.findtext("shopRotationOffset") == "0.005 0 0", "%s shop rotation 0 and offsets" % iid)
     check(dds("store_boxTruck.dds")[:4] == (512, 512, 0, b"DXT5"), "STORE-050 store_boxTruck.dds is 512x512 DXT5, "
                                                                   "no mipmaps")
-    w, h, mips, fourcc, fmt = dds("store_flatbedTruck.dds")
-    check((w, h, fourcc, fmt) == (512, 512, b"DX10", 98) and mips <= 1,
-          "STORE-130 store_flatbedTruck.dds is 512x512 BC7 (DX10), no mipmaps")
+    check(dds("store_flatbedTruck.dds")[:4] == (512, 512, 0, b"DXT5"),
+          "STORE-130 store_flatbedTruck.dds is 512x512 DXT5 (see-through background), no mipmaps")
 
 
 def test_shop_moddesc():

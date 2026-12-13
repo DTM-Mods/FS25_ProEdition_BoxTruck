@@ -1,0 +1,13 @@
+{
+  "mesh_objects": 15,
+  "vertices": 49320,
+  "triangles": 96728,
+  "uv_channels": [
+    "physical surface",
+    "AO atlas",
+    "normal atlas"
+  ],
+  "errors": [],
+  "checks": "XML, referenced files, shapes, UV order/range, finite geometry, moving node names",
+  "gameplay": "UNTESTED; visual preview only"
+}

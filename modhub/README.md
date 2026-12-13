@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | Box Truck Pro Edition |
 | Title German | Kofferaufbau-LKW Pro Edition |
 | Title French | Camion caisse Pro Edition |
-| Version | `1` `5` `4` `5` |
+| Version | `1` `6` `0` `0` |
 | Author | DTM Mods, PropaineX |
 | Manufacturer | Volvo |
 | Category 1 | Drivables > Trucks |
@@ -47,6 +47,12 @@ Price: $155,000
 Power: 425 - 600 hp
 Max. speed: 90 kph
 
+Dump Truck Pro Edition
+Category: Pro Edition Trucks
+Price: $175,000
+Power: 425 - 600 hp
+Max. speed: 90 kph
+
 Volvo FH16 8x4 with a curtain-sider body for hauling pallets.
 
 - Curtain-sider in the style of the Krone ProfiLiner: the curtain gathers at the rear, the side boards fold away
@@ -64,6 +70,8 @@ Controls (can be changed in the controls menu):
 X = open/close rear doors (Flatbed: lower/raise the side walls or gather/spread the stakes)
 Z = open/close the selected curtain
 U = select left or right curtain
+
+Dump Truck: Small (25,000 L) or Large (50,000 L) bulk body, rear/left/right tipping, and one Bucket color choice using the existing truck palette. The large body has fixed upper sides and opening lower doors.
 ```
 
 ## Description German
@@ -77,6 +85,12 @@ Höchstgeschwindigkeit: 90 km/h
 Flatbed Truck Pro Edition
 Shopkategorie: Pro Edition Trucks
 Preis: 155.000 €
+Leistung: 425 - 600 PS
+Höchstgeschwindigkeit: 90 km/h
+
+Dump Truck Pro Edition
+Shopkategorie: Pro Edition Trucks
+Preis: 175.000 €
 Leistung: 425 - 600 PS
 Höchstgeschwindigkeit: 90 km/h
 
@@ -97,6 +111,8 @@ Steuerung (im Steuerungsmenü änderbar):
 X = Hecktüren öffnen/schließen (Pritsche: Bordwände abklappen/hochklappen bzw. Rungen zusammenschieben/auseinanderziehen)
 Z = gewählte Plane öffnen/schließen
 U = linke oder rechte Plane wählen
+
+Kipper: Kleine (25.000 l) oder große (50.000 l) Mulde, Kippen nach hinten/links/rechts und eine Muldenfarbe aus der vorhandenen LKW-Farbpalette. Beim großen Aufbau bleiben die oberen Seiten fest; nur die unteren Klappen öffnen sich.
 ```
 
 ## Description French

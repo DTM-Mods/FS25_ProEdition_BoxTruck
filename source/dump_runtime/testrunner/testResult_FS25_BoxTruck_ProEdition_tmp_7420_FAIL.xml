@@ -1,0 +1,192 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testResult>
+    <metaData>
+        <version>0.9.24</version>
+        <information>Update available: Using outdated TestRunner version '0.9.24' - New updated TestRunner version 0.9.25 available at https://gdn.giants-software.com</information>
+        <builddate>2026-11-03 06:17:21</builddate>
+        <timeofexecution>2026-12-12 18:40:34</timeofexecution>
+        <executionduration>13.258 sec</executionduration>
+        <config>
+            <testdatapath>C:/Users/groov/AppData/Local/Temp/_MEI180842/additionals/FS25_BoxTruck_ProEdition_tmp_7420</testdatapath>
+            <gamepath>G:/SteamLibrary/steamapps/common/Farming Simulator 25</gamepath>
+            <output>
+                <directory>C:/Users/groov/OneDrive/Documents/My Games/FarmingSimulator2025/MOD PROJECTS/Library/_TestRunner</directory>
+                <formats>
+                    <format autoopenreport="False">XML</format>
+                    <format autoopenreport="True">HTML</format>
+                </formats>
+            </output>
+        </config>
+    </metaData>
+    <results testrunOutcome="FAIL">
+        <dataCollectorResults outcome="PASS" total="6" failed="0" succeeded="6" />
+        <moduleResults outcome="FAIL" total="15" failed="2" succeeded="13">
+            <testGroup name="DXTCheck" passed="True">
+                <!--no problems found-->
+            </testGroup>
+            <testGroup name="MipMapCheck" passed="True">
+                <!--no problems found-->
+            </testGroup>
+            <testGroup name="TextureCheck" passed="True">
+                <!--no problems found-->
+            </testGroup>
+            <testGroup name="I3DCheck" passed="True">
+                <!--no problems found-->
+            </testGroup>
+            <testGroup name="ModDescCheck" passed="True">
+                <!--no problems found-->
+            </testGroup>
+            <descriptionExample name="DescBuilder">
+                <modDescriptionExample>
+                    <!--the following description is based on storeItems and some elements may be missing-->
+                    <!--the description is provided only as a help and may need adjustments to follow the guidelines-->
+                    <details>description en<description>&lt;en&gt;&lt;![CDATA[
+Volvo FH16 Box Truck
+Category: 
+Price: $175,000
+Power: 600 hp
+Max. speed: 90 kph
+Capacity: 755 L
+
+Volvo Flatbed Truck Pro Edition
+Category: 
+Price: $155,000
+Power: 600 hp
+Max. speed: 90 kph
+Capacity: 755 L
+
+Volvo Dump Truck Pro Edition
+Category: 
+Price: $175,000
+Power: 600 hp
+Max. speed: 90 kph
+Capacity: 755 L
+Capacity: 50 m³
+]]&gt;&lt;/en&gt;</description>
+                    </details>
+                    <details>description de<description>&lt;de&gt;&lt;![CDATA[
+Volvo FH16 Box Truck
+Shopkategorie: 
+Preis: 175.000€
+Leistung: 600 PS
+Höchstgeschwindigkeit: 90 km/h
+Kapazität: 755 L
+
+Volvo Flatbed Truck Pro Edition
+Shopkategorie: 
+Preis: 155.000€
+Leistung: 600 PS
+Höchstgeschwindigkeit: 90 km/h
+Kapazität: 755 L
+
+Volvo Dump Truck Pro Edition
+Shopkategorie: 
+Preis: 175.000€
+Leistung: 600 PS
+Höchstgeschwindigkeit: 90 km/h
+Kapazität: 755 L
+Kapazität: 50 m³
+]]&gt;&lt;/de&gt;</description>
+                    </details>
+                    <details>description fr<description>&lt;fr&gt;&lt;![CDATA[
+Volvo FH16 Box Truck
+Catégorie: 
+Prix: 175 000€
+Puissance: 600 CV
+Vitesse max.: 90 km/h
+Capacité: 755 L
+
+Volvo Flatbed Truck Pro Edition
+Catégorie: 
+Prix: 155 000€
+Puissance: 600 CV
+Vitesse max.: 90 km/h
+Capacité: 755 L
+
+Volvo Dump Truck Pro Edition
+Catégorie: 
+Prix: 175 000€
+Puissance: 600 CV
+Vitesse max.: 90 km/h
+Capacité: 755 L
+Capacité: 50 m³
+]]&gt;&lt;/fr&gt;</description>
+                    </details>
+                </modDescriptionExample>
+            </descriptionExample>
+            <testGroup name="PreFabCheck" passed="True">
+                <!--no problems found-->
+            </testGroup>
+            <testGroup name="VehicleCheck" passed="True">
+                <!--no problems found-->
+            </testGroup>
+            <testGroup name="PlaceableCheck" passed="True">
+                <!--no problems found-->
+            </testGroup>
+            <testGroup name="MapCheck" passed="True">
+                <!--no problems found-->
+            </testGroup>
+            <testGroup name="SlotCheck" passed="True">
+                <!--no problems found-->
+                <infos>
+                    <estimatedSlotUsage storeitem="FS25_BoxTruck_ProEdition_tmp_7420/boxTruck.xml">42</estimatedSlotUsage>
+                    <estimatedSlotUsage storeitem="FS25_BoxTruck_ProEdition_tmp_7420/flatbedTruck.xml">33</estimatedSlotUsage>
+                    <estimatedSlotUsage storeitem="FS25_BoxTruck_ProEdition_tmp_7420/dumpTruck.xml">33</estimatedSlotUsage>
+                </infos>
+            </testGroup>
+            <testGroup name="ObsoleteFiles" passed="True">
+                <!--no problems found-->
+            </testGroup>
+            <testGroup name="PublicLuaCheck" passed="True">
+                <!--no problems found-->
+            </testGroup>
+            <testGroup name="EditorCheck" passed="False">
+                <editorPath>C:/Program Files/GIANTS Software/GIANTS_Editor_10.0.14/editor.exe</editorPath>
+                <faultyI3Ds>
+                    <faultyI3D file="FS25_BoxTruck_ProEdition_tmp_7420/flatbedTruck.i3d">
+                        <customWarning>total polycount of scene is at least 555,069 triangles (warning threshold: 250,000)</customWarning>
+                    </faultyI3D>
+                    <faultyI3D file="FS25_BoxTruck_ProEdition_tmp_7420/dumpTruck.i3d">
+                        <customWarning>total polycount of scene is at least 518,225 triangles (warning threshold: 250,000)</customWarning>
+                    </faultyI3D>
+                    <faultyI3D file="FS25_BoxTruck_ProEdition_tmp_7420/boxTruck.i3d">
+                        <customWarning>total polycount of scene is at least 546,743 triangles (warning threshold: 250,000)</customWarning>
+                    </faultyI3D>
+                </faultyI3Ds>
+                <details>i3d Infos<i3DInfo>
+                        <file>FS25_BoxTruck_ProEdition_tmp_7420/assets/dumpTruck/body.i3d</file>
+                        <info>total polycount of scene is at least 131,436 triangles</info>
+                    </i3DInfo>
+                    <i3DInfo>
+                        <file>FS25_BoxTruck_ProEdition_tmp_7420/assets/dumpTruck/aswUnloading.i3d</file>
+                        <info>total polycount of scene is at least 1,402 triangles</info>
+                    </i3DInfo>
+                    <i3DInfo>
+                        <file>FS25_BoxTruck_ProEdition_tmp_7420/gatheredCurtains.i3d</file>
+                        <info>total polycount of scene is at least 198,558 triangles</info>
+                    </i3DInfo>
+                    <i3DInfo>
+                        <file>FS25_BoxTruck_ProEdition_tmp_7420/flatbedTruck.i3d</file>
+                        <info>total polycount of scene is at least 555,069 triangles</info>
+                    </i3DInfo>
+                    <i3DInfo>
+                        <file>FS25_BoxTruck_ProEdition_tmp_7420/dumpTruck.i3d</file>
+                        <info>total polycount of scene is at least 518,225 triangles</info>
+                    </i3DInfo>
+                    <i3DInfo>
+                        <file>FS25_BoxTruck_ProEdition_tmp_7420/boxTruck.i3d</file>
+                        <info>total polycount of scene is at least 546,743 triangles</info>
+                    </i3DInfo>
+                </details>
+            </testGroup>
+            <testGroup name="ShaderCheckEditor" passed="False">
+                <editorPath>C:/Program Files/GIANTS Software/GIANTS_Editor_10.0.14/editor.exe</editorPath>
+                <!--This particular check is only relevant if you plan to release the mod on consoles.-->
+                <!--If the mod is meant to be released on PC only, you can ignore the warnings.-->
+                <!--Custom shader(s) present within the test data-->
+                <!--This nullifies console compatibility-->
+                <customShaderFound>FS25_BoxTruck_ProEdition_tmp_7420/shaders/curtainShapeShader.xml</customShaderFound>
+            </testGroup>
+        </moduleResults>
+    </results>
+</testResult>

@@ -4,6 +4,21 @@
 
 # Patch notes
 
+## 1.6.0.0 — 2026-12-12 — Dump Truck
+
+- Added Dump Truck as a third entry beside Box Truck and Flatbed in Pro Edition Trucks.
+- Set Large capacity to 50,000 L and rounded Small to 25,000 L as requested.
+- Choose Small or Large in its Body size option; the matching body, capacity, fill volume and discharge setup change together.
+- Kept the existing engine, wheel, cab and paint options. One Bucket color choice paints the entire bucket using the existing truck palette.
+- Small has the full-length taper and cab shield. Large has fixed upper sides and lower doors hinged along the split.
+- Added native rear, left and right tipping, load bounds and body collisions. Taller cab/roof options use a raised shield.
+- Added the base-game Fliegl ASW 271's unloading material stream, particles and dust to rear, left and right dumping on both bucket sizes. Appearance is untested in game.
+- Shop images: all three trucks now have the same see-through background and the same dark PRO EDITION strip (Box Truck had a red banner, Flatbed a gray background). Dump image re-cut without the glow under the tank or holes in the wall.
+- Raised cab shield: its taller front collision is now set before the truck is added to physics, so it also applies on the host.
+- Dump effects: the mod no longer ships a 5 MB copy of the whole Fliegl ASW 271 model; a 60 KB file holds just the three effect meshes (same meshes, nodes and settings).
+- GIANTS TestRunner fixes: dump body meshes now have a 300 m draw distance (were unlimited), and its vmask texture is DXT1 instead of DXT5 (no transparency used). Remaining TestRunner notes are the same as earlier versions: the FH16 triangle count and the curtain shader (PC only).
+- Untested in game: store purchase/configuration, filling/unloading, collisions, save/reload and multiplayer. No ZIP or installation made.
+
 ## 1.5.4.5
 
 - Fixed: a missing curtain node (an open curtain pivot in the truck, or a gathered shape in gatheredCurtains.i3d) no longer stops the whole truck from loading; that curtain only loses its gathered look, and the log names the missing node.

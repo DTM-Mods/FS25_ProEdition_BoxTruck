@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <b>A Volvo FH16 8x4 curtain-sider and flatbed for hauling pallets.</b><br>
+  <b>A Volvo FH16 8x4 with curtain-sider, flatbed and dump bodies.</b><br>
   <sub>by PropaineX</sub>
 </p>
 
@@ -27,7 +27,7 @@
   <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/features.jpg" alt="Features" width="100%">
 </p>
 
-Two trucks in the shop under **Pro Edition > Pro Edition Trucks**, both on the game's own Volvo FH16 8x4 Tag cab and chassis, with four engines (FH425 City Hauler, FH515 Regional Hauler, FH585 Long Hauler, FH600 Heavy Hauler, 425 to 600 hp).
+Three trucks in the shop under **Pro Edition > Pro Edition Trucks**, all on the game's own Volvo FH16 8x4 Tag cab and chassis, with four engines (FH425 City Hauler, FH515 Regional Hauler, FH585 Long Hauler, FH600 Heavy Hauler, 425 to 600 hp).
 
 **Box Truck**: a curtain-sider for hauling pallets, in the style of the Krone ProfiLiner.
 
@@ -42,6 +42,8 @@ Two trucks in the shop under **Pro Edition > Pro Edition Trucks**, both on the g
 - **X** folds the side boards down, or pairs the stakes on both sides
 - Side-wall version: a stainless tailgate that opens and closes with the side walls on **X**
 - Nine tension belts; works with Universal Autoload (2.44 m between the stakes, so euro pallets fit 2 across sideways)
+
+**Dump Truck**: choose **Small** (25,000 L) or **Large** (50,000 L) in its **Body size** option. One **Bucket color** choice paints the complete bucket from the same palette as the truck. Includes the cab shield, a full-length taper on Small, and fixed upper sides with opening lower doors on Large. Base price $175,000; Large adds $6,000. Rear, left and right tipping use the native trailer controls. This addition is **untested in game**.
 
 Price $175,000 (Box Truck) or $155,000 (Flatbed Truck), top speed 90 km/h. Works in multiplayer. All controls can be changed in the controls menu.
 

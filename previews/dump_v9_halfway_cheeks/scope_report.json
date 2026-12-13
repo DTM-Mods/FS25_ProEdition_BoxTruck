@@ -1,0 +1,5 @@
+{
+  "protected_meshes": 14,
+  "changed_protected_meshes": [],
+  "scope": "Only the low-body fixed assembly may change; tall body, low walls/tailgate, ram and subframe remain v8 geometry."
+}

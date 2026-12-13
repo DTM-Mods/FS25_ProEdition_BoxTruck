@@ -1,0 +1,6 @@
+A1_rest_threequarter_rear|dpose('std','rest',0); bview(10,4.5,-13,0,1.7,-0.8)
+A2_rest_threequarter_front|dpose('std','rest',0); bview(7,4.2,7,0,2.0,1.0,30)
+A3_tip_rear_closeup|dpose('std','rear',50); bview(9,2.6,-6,0,2.4,-0.8,34)
+B1_rest_threequarter_rear|loadDump("C:/Users/groov/GE_work/dump_v4/dump_v4_B.i3d"); dpose('std','rest',0); bview(10,4.5,-13,0,1.7,-0.8)
+B2_rest_threequarter_front|dpose('std','rest',0); bview(7,4.2,7,0,2.0,1.0,30)
+B3_tip_rear_closeup|dpose('std','rear',50); bview(9,2.6,-6,0,2.4,-0.8,34)

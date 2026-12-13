@@ -1,0 +1,10 @@
+{
+  "mesh_objects": 403,
+  "vertices": 51672,
+  "triangles": 101352,
+  "variants": [
+    "standard",
+    "high"
+  ],
+  "status": "detailed preview; not integrated"
+}

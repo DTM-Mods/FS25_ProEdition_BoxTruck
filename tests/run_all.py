@@ -6,7 +6,7 @@ import sys
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
-TESTS = ["test_data.py", "test_box_script.py", "test_flatbed_script.py", "test_shop_script.py"]
+TESTS = ["test_data.py", "test_box_script.py", "test_flatbed_script.py", "test_shop_script.py", "test_dump.py"]
 
 
 def main():

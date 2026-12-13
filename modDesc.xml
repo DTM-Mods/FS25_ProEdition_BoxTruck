@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>DTM Mods, PropaineX</author>
-    <version>1.5.4.5</version>
+    <version>1.6.0.0</version>
     <title>
         <en>Box Truck Pro Edition</en>
         <de>Kofferaufbau-LKW Pro Edition</de>
@@ -16,6 +16,12 @@ Max. speed: 90 kph
 Flatbed Truck Pro Edition
 Category: Pro Edition Trucks
 Price: $155,000
+Power: 425 - 600 hp
+Max. speed: 90 kph
+
+Dump Truck Pro Edition
+Category: Pro Edition Trucks
+Price: $175,000
 Power: 425 - 600 hp
 Max. speed: 90 kph
 
@@ -37,9 +43,12 @@ X = open/close rear doors (Flatbed: lower/raise the side walls or gather/spread 
 Z = open/close the selected curtain
 U = select left or right curtain
 
-Changelog 1.5.4.5:
-- Fixed: a missing curtain node no longer stops the whole truck from loading; that curtain only loses its gathered look and the log names the missing node.
-- Fixed: the "Pro Edition Trucks" shop tile is no longer missing for the rest of the map when modDesc can't be read once.]]></en>
+Dump Truck: Small (25,000 L) or Large (50,000 L) bulk body, rear/left/right tipping, and one Bucket color choice using the existing truck palette. The large body has fixed upper sides and opening lower doors.
+
+Changelog 1.6.0.0:
+- Added Dump Truck beside Box Truck and Flatbed, with Small/Large body selection.
+- Added one paint choice for the whole bucket, using the existing color palette.
+- Shop images: all three trucks now share the same look.]]></en>
         <de><![CDATA[FH16 Box Truck
 Shopkategorie: Pro Edition Trucks
 Preis: 175.000 €
@@ -49,6 +58,12 @@ Höchstgeschwindigkeit: 90 km/h
 Flatbed Truck Pro Edition
 Shopkategorie: Pro Edition Trucks
 Preis: 155.000 €
+Leistung: 425 - 600 PS
+Höchstgeschwindigkeit: 90 km/h
+
+Dump Truck Pro Edition
+Shopkategorie: Pro Edition Trucks
+Preis: 175.000 €
 Leistung: 425 - 600 PS
 Höchstgeschwindigkeit: 90 km/h
 
@@ -70,9 +85,12 @@ X = Hecktüren öffnen/schließen (Pritsche: Bordwände abklappen/hochklappen bz
 Z = gewählte Plane öffnen/schließen
 U = linke oder rechte Plane wählen
 
-Changelog 1.5.4.5:
-- Behoben: Ein fehlender Planen-Node verhindert nicht mehr das Laden des ganzen LKW; nur diese Plane verliert ihre zusammengeschobene Form, und das Log nennt den fehlenden Node.
-- Behoben: Die Shop-Kachel "Pro Edition Trucks" fehlt nicht mehr für den Rest der Karte, wenn die modDesc einmal nicht gelesen werden kann.]]></de>
+Kipper: Kleine (25.000 l) oder große (50.000 l) Mulde, Kippen nach hinten/links/rechts und eine Muldenfarbe aus der vorhandenen LKW-Farbpalette. Beim großen Aufbau bleiben die oberen Seiten fest; nur die unteren Klappen öffnen sich.
+
+Changelog 1.6.0.0:
+- Kipper neben Kofferaufbau und Pritsche ergänzt, mit kleinem oder großem Aufbau.
+- Eine gemeinsame Muldenfarbe aus der vorhandenen Farbpalette ergänzt.
+- Shopbilder: alle drei LKW haben jetzt dasselbe Aussehen.]]></de>
     </description>
     <iconFilename>icon_BoxTruck.dds</iconFilename>
     <multiplayer supported="true" />
@@ -84,6 +102,7 @@ Changelog 1.5.4.5:
     <specializations>
         <specialization name="boxTruckBody" className="BoxTruckBody" filename="scripts/BoxTruckBody.lua" />
         <specialization name="flatbedBody" className="FlatbedBody" filename="scripts/FlatbedBody.lua" />
+        <specialization name="dumpTruckBody" className="DumpTruckBody" filename="scripts/DumpTruckBody.lua" />
     </specializations>
 
     <vehicleTypes>
@@ -96,11 +115,18 @@ Changelog 1.5.4.5:
             <specialization name="foldable" />
             <specialization name="flatbedBody" />
         </type>
+        <type name="dumpTruckPro" parent="tractor" className="Vehicle" filename="$dataS/scripts/vehicles/Vehicle.lua">
+            <specialization name="fillVolume" />
+            <specialization name="dischargeable" />
+            <specialization name="trailer" />
+            <specialization name="dumpTruckBody" />
+        </type>
     </vehicleTypes>
 
     <storeItems>
         <storeItem xmlFilename="boxTruck.xml" />
         <storeItem xmlFilename="flatbedTruck.xml" />
+        <storeItem xmlFilename="dumpTruck.xml" />
     </storeItems>
 
     <!-- own shop section (heading) with one tile for the Pro Edition trucks -->
@@ -129,5 +155,9 @@ Changelog 1.5.4.5:
         <text name="configuration_boxCurtainFSL"><en>Farming Simulator League</en><de>Farming Simulator League</de></text>
         <text name="configuration_boxCurtainPlain"><en>Plain white</en><de>Weiß ohne Druck</de></text>
         <text name="configuration_colorBoxWhite"><en>White (body)</en><de>Weiß (Aufbau)</de></text>
+        <text name="configuration_dumpSize"><en>Body size</en><de>Aufbaugröße</de></text>
+        <text name="configuration_dumpSmall"><en>Small</en><de>Klein</de></text>
+        <text name="configuration_dumpLarge"><en>Large</en><de>Groß</de></text>
+        <text name="configuration_dumpBucketColor"><en>Bucket color</en><de>Muldenfarbe</de></text>
     </l10n>
 </modDesc>

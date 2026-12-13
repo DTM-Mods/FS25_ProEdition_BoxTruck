@@ -1,0 +1,57 @@
+{
+  "collisions": [
+    [
+      "dumpColFloor_std",
+      "std"
+    ],
+    [
+      "dumpColFront_std",
+      "std"
+    ],
+    [
+      "dumpColGate_std",
+      "std"
+    ],
+    [
+      "dumpColDoorL_std",
+      "std"
+    ],
+    [
+      "dumpColDoorR_std",
+      "std"
+    ],
+    [
+      "dumpColFloor_high",
+      "high"
+    ],
+    [
+      "dumpColFront_high",
+      "high"
+    ],
+    [
+      "dumpColGate_high",
+      "high"
+    ],
+    [
+      "dumpColDoorL_high",
+      "high"
+    ],
+    [
+      "dumpColUpperL_high",
+      "high"
+    ],
+    [
+      "dumpColDoorR_high",
+      "high"
+    ],
+    [
+      "dumpColUpperR_high",
+      "high"
+    ]
+  ],
+  "approved": "v11",
+  "sizes": {
+    "Small": 25000,
+    "Large": 50000
+  }
+}

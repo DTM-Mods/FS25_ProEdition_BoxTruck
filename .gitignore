@@ -54,3 +54,13 @@ source/__pycache__/
 /previews/curtain_straps_motion_v2/*
 !/previews/curtain_straps_motion_v2/*.gif
 !/previews/curtain_straps_motion_v2/check.lua
+
+# Dump truck work (2026-12-12): temporary git object store of the CI check, the 29 MB bare-chassis model
+# (rebuilt by source/base_chassis/make_base_chassis.py) and the per-preview copies of model/texture binaries.
+# Preview PNGs, scripts and notes are kept; the shipped body lives in assets/dumpTruck/.
+/source/dump_runtime/ci_objects/
+/source/dump_runtime/ci.index
+/source/base_chassis/baseChassis.i3d.shapes
+/previews/dump_v*/scratch/
+/previews/dump_v*/**/*.shapes
+/previews/dump_v*/**/*.dds

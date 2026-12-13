@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='iso-8859-1'?>
+<i3D xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="dumpDetailed" version="1.6" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0" />
+  </Asset>
+
+  <Files>
+    <File fileId="1" filename="dumpBody_normal.dds" />
+  <File fileId="2" filename="$data/shaders/vehicleShader.xml" /><File fileId="3" filename="$data/shared/detailLibrary/calibrated/calibratedPaint_diffuse.png" /><File fileId="4" filename="$data/shared/detailLibrary/calibrated/calibratedPaint_normal.png" /><File fileId="5" filename="$data/shared/detailLibrary/calibrated/calibratedPaint_specular.png" /><File fileId="6" filename="$data/shared/white_diffuse.png" /><File fileId="7" filename="$data/shared/default_normal.png" /><File fileId="8" filename="$data/shared/default_vmask.png" /><File fileId="9" filename="$data/shared/detailLibrary/metallic/metalGalvanized_diffuse.png" /><File fileId="10" filename="$data/shared/detailLibrary/metallic/metalGalvanized_normal.png" /><File fileId="11" filename="$data/shared/detailLibrary/metallic/metalGalvanized_specular.png" /><File fileId="12" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_diffuse.png" /><File fileId="13" filename="$data/shared/detailLibrary/flat_normal.png" /><File fileId="14" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_specular.png" /><File fileId="15" filename="$data/shared/detailLibrary/nonMetallic/reflector/reflector_diffuse.png" /><File fileId="16" filename="$data/shared/detailLibrary/nonMetallic/reflector/reflector_specular.png" /><File fileId="17" filename="dumpBody_vmask.dds" /><File fileId="18" filename="$data/shared/detailLibrary/metallic/zincGalvanized_diffuse.png" /><File fileId="19" filename="$data/shared/detailLibrary/metallic/zincGalvanized_normal.png" /><File fileId="20" filename="$data/shared/detailLibrary/metallic/zincGalvanized_specular.png" /></Files>
+
+
+  <Materials>
+    <Material name="amber" materialId="1" emissiveColor="0 0 0 1" specularColor="0.760784 1 0.101961" customShaderId="2" customShaderVariation="vmaskUV2_normalUV3">
+      <CustomParameter name="colorScale" value="0.95 0.22 0.008" /><Texture fileId="6" /><Normalmap fileId="1" /><Glossmap fileId="17" /><Custommap name="detailDiffuse" fileId="15" /><Custommap name="detailNormal" fileId="13" /><Custommap name="detailSpecular" fileId="16" /></Material>
+    <Material name="door" materialId="4" customShaderId="2" customShaderVariation="vmaskUV2_normalUV3">
+      <CustomParameter name="lightIds0" value="1 1 1 1" /><Custommap name="detailDiffuse" fileId="18" /><Custommap name="detailNormal" fileId="19" /><Custommap name="detailSpecular" fileId="20" /><Texture fileId="6" /><Normalmap fileId="1" /><Glossmap fileId="17" /></Material>
+    <Material name="galvanized" materialId="2" customShaderId="2" customShaderVariation="vmaskUV2_normalUV3">
+      <CustomParameter name="colorScale" value="1 1 1" /><CustomParameter name="lightIds0" value="1 1 1 1" /><Custommap name="detailDiffuse" fileId="9" /><Custommap name="detailNormal" fileId="10" /><Custommap name="detailSpecular" fileId="11" /><Texture fileId="6" /><Normalmap fileId="1" /><Glossmap fileId="17" /></Material>
+    <Material name="steelDark" materialId="3" customShaderId="2" customShaderVariation="vmaskUV2_normalUV3">
+      <CustomParameter name="colorScale" value="0.02 0.02 0.02" /><CustomParameter name="lightIds0" value="1 1 1 1" /><Custommap name="detailDiffuse" fileId="12" /><Custommap name="detailNormal" fileId="13" /><Custommap name="detailSpecular" fileId="14" /><Texture fileId="6" /><Normalmap fileId="1" /><Glossmap fileId="17" /></Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="dumpDetailed.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <TransformGroup name="dumpMockup" nodeId="23">
+      <TransformGroup name="dump_high" translation="0 1.4 -4.4" nodeId="24">
+        <Shape name="detailMesh_dump_high" translation="1.3135 0.1305 0.32" shapeId="1" nodeId="25" castsShadows="true" receiveShadows="true" materialIds="1,2,3,4" />
+        <TransformGroup name="fixedUpperL_high" translation="1.275 1.25 2.85" nodeId="26">
+          <Shape name="detailMesh_fixedUpperL_high" translation="0.02 0.0825 -2.78" shapeId="2" nodeId="27" castsShadows="true" receiveShadows="true" materialIds="3,2,4" />
+        </TransformGroup>
+        <TransformGroup name="fixedUpperR_high" translation="-1.275 1.25 2.85" nodeId="28">
+          <Shape name="detailMesh_fixedUpperR_high" translation="-0.02 0.0825 -2.78" shapeId="3" nodeId="29" castsShadows="true" receiveShadows="true" materialIds="3,2,4" />
+        </TransformGroup>
+        <TransformGroup name="gate_high" translation="0 2.7 -0.17" nodeId="30">
+          <Shape name="detailMesh_gate_high" translation="-1.13 -2.45 -0.0679998" rotation="-90 5.00896e-06 180" shapeId="4" nodeId="31" castsShadows="true" receiveShadows="true" materialIds="2,4" />
+        </TransformGroup>
+        <TransformGroup name="ramTop_high" translation="0 0 4" nodeId="32" />
+        <TransformGroup name="wallL_high" translation="1.31 1.25 2.85" nodeId="33">
+          <Shape name="detailMesh_wallL_high" translation="-0.0324999 -1.005 -2.7" shapeId="5" nodeId="34" castsShadows="true" receiveShadows="true" materialIds="4" />
+        </TransformGroup>
+        <TransformGroup name="wallR_high" translation="-1.31 1.25 2.85" nodeId="35">
+          <Shape name="detailMesh_wallR_high" translation="0.0324999 -1.005 -2.7" shapeId="6" nodeId="36" castsShadows="true" receiveShadows="true" materialIds="4" />
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="dump_std" translation="0 1.4 -4.4" nodeId="37">
+        <Shape name="detailMesh_dump_std" translation="1.3135 0.1305 0.32" shapeId="7" nodeId="38" castsShadows="true" receiveShadows="true" materialIds="1,2,3,4" />
+        <TransformGroup name="gate_std" translation="0 1.41 -0.17" nodeId="39">
+          <Shape name="detailMesh_gate_std" translation="-1.13 -1.16 -0.0679998" rotation="-90 5.00896e-06 180" shapeId="8" nodeId="40" castsShadows="true" receiveShadows="true" materialIds="2,4" />
+        </TransformGroup>
+        <TransformGroup name="ramTop_std" translation="0 0 4" nodeId="41" />
+        <TransformGroup name="wallL_std" translation="1.275 1.41 2.85" nodeId="42">
+          <Shape name="detailMesh_wallL_std" translation="0 0 -2.832" rotation="90 -0 0" shapeId="9" nodeId="43" castsShadows="true" receiveShadows="true" materialIds="4" />
+        </TransformGroup>
+        <TransformGroup name="wallR_std" translation="-1.275 1.41 2.85" nodeId="44">
+          <Shape name="detailMesh_wallR_std" translation="0 0 -2.832" rotation="90 -0 0" shapeId="10" nodeId="45" castsShadows="true" receiveShadows="true" materialIds="4" />
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="ram" nodeId="46">
+        <Shape name="ramBarrel" translation="0 1.15 0.6" shapeId="11" nodeId="47" castsShadows="true" receiveShadows="true" materialIds="3" />
+        <Shape name="ramStage1" translation="0 1.15 0.6" shapeId="12" nodeId="48" castsShadows="true" receiveShadows="true" materialIds="2" />
+        <Shape name="ramStage2" translation="0 1.15 0.6" shapeId="13" nodeId="49" castsShadows="true" receiveShadows="true" materialIds="2" />
+        <Shape name="ramStage3" translation="0 1.15 0.6" shapeId="14" nodeId="50" castsShadows="true" receiveShadows="true" materialIds="2" />
+        <Shape name="ramStage4" translation="0 1.15 0.6" shapeId="15" nodeId="51" castsShadows="true" receiveShadows="true" materialIds="2" />
+        <Shape name="ramStage5" translation="0 1.15 0.6" shapeId="16" nodeId="52" castsShadows="true" receiveShadows="true" materialIds="2" />
+      </TransformGroup>
+      <TransformGroup name="tippingSubframe" nodeId="53">
+        <Shape name="detailMesh_tippingSubframe" shapeId="17" nodeId="54" castsShadows="true" receiveShadows="true" materialIds="3,2" />
+      </TransformGroup>
+    </TransformGroup>
+  </Scene>
+
+</i3D>
