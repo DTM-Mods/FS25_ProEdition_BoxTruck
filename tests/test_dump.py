@@ -310,4 +310,8 @@ function super(v) for _,c in ipairs(v.components) do c.mass=c.defaultMass+v:getA
     lua.execute('COM={[1]={0,0.8,1.55},[2]={0,0,0}}; V=newTruck(1,25000,25000,true); DumpTruckBody.updateMass(V, super); V.getFillUnitFillLevel=function(self,i) return 0 end; V.getAdditionalComponentMass=function(self,c) return 0 end; DumpTruckBody.updateMass(V, super)')
     check([lua.eval('COM[1][%d]'%i) for i in (1,2,3)]==[0,0.8,1.55],'DUMP-260 emptied again: back to the XML center of mass')
     check(lua.eval('COM[2][3]')==0,'DUMP-260 only the main component is changed')
+def test_max_mass_and_tip_sides():
+    check(V.find('base/components').get('maxMass')=='35100','DUMP-280 overall weight cap is 35,100 kg (empty + fuel/DEF + full Large silage)')
+    sides=V.findall('trailer/trailerConfigurations/trailerConfiguration/trailer/tipSide')
+    check(len(sides)==3 and all(s.find('manualTipToggle') is None for s in sides),'DUMP-290 no dump tipSide defines manualTipToggle')
 if __name__=='__main__':sys.exit(run_tests(globals(),'test_dump'))

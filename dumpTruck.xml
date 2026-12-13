@@ -3063,15 +3063,12 @@
         <trailer>
           <tipSide name="$l10n_info_tipSideBack" dischargeNodeIndex="1">
             <animation name="dumpTipBack" speedScale="1" closeSpeedScale="1" startTipTime=".1" resetTipSideChange="true" />
-            <manualTipToggle enabled="true" inputAction="IMPLEMENT_EXTRA2" />
           </tipSide>
           <tipSide name="$l10n_info_tipSideLeft" dischargeNodeIndex="2">
             <animation name="dumpTipLeft" speedScale="1" closeSpeedScale="1" startTipTime=".1" resetTipSideChange="true" />
-            <manualTipToggle enabled="true" inputAction="IMPLEMENT_EXTRA2" />
           </tipSide>
           <tipSide name="$l10n_info_tipSideRight" dischargeNodeIndex="3">
             <animation name="dumpTipRight" speedScale="1" closeSpeedScale="1" startTipTime=".1" resetTipSideChange="true" />
-            <manualTipToggle enabled="true" inputAction="IMPLEMENT_EXTRA2" />
           </tipSide>
         </trailer>
       </trailerConfiguration>
