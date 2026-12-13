@@ -55,7 +55,7 @@ def test_mappings_and_animations():
         a=next(a for a in V.findall('animations/animation') if a.get('name')=='dumpTip'+mode)
         groups=defaultdict(list)
         for e in a:groups[e.get('node')].append(e)
-        check(not any('fixedUpper' in n for n in groups),'DUMP-030 upper sides are never door-animation parts '+mode)
+        check(not any('fixedUpper' in n for n in groups),'DUMP-270 upper sides are never door-animation parts '+mode)
         for name,parts in groups.items():
             for x,y in zip(parts,parts[1:]):
                 check(x.get('endRot')==y.get('startRot') and x.get('endTrans')==y.get('startTrans'),'DUMP-060 continuous '+mode+'/'+name)
