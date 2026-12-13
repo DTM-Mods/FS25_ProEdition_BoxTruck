@@ -53,7 +53,11 @@ def test_mappings_and_animations():
     for spec in V.findall('dischargeable/dischargeableConfigurations/dischargeableConfiguration'):
         check(len(spec)==3 and all(e.get('fillUnitIndex')=='4' for e in spec),'DUMP-050 only bulk cargo discharges')
     before=json.loads(read('source/dump_runtime/original_vehicle_hashes.json'))
-    for name,digest in before.items():check(hashlib.sha256((R/name).read_bytes()).hexdigest()==digest,'DUMP-010 protected original '+name)
+    # Text files are compared with line endings ignored: git checks them out LF on CI and CRLF on Windows.
+    def content(name):
+        b=(R/name).read_bytes()
+        return b if name.endswith('.shapes') else b.replace(b'\r\n',b'\n')
+    for name,digest in before.items():check(hashlib.sha256(content(name)).hexdigest()==digest,'DUMP-010 protected original '+name)
 def test_guard_and_size_script():
     lua=lupa.LuaRuntime(unpack_returned_tuples=True)
     lua.execute('VIS={}; SCALE={}; function setVisibility(n,v) VIS[n]=v end; function setScale(n,x,y,z) SCALE[n]=y end')
