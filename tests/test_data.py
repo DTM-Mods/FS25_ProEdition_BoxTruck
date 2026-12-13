@@ -100,8 +100,8 @@ GAME_PREFIXES = ("configuration_", "function_", "typeDesc_", "unit_", "info_", "
 
 def test_texts():
     names = [t.get("name") for t in MD.iter("text")]
-    check(len(names) == 23 and len(set(names)) == 23, "MOD-100 modDesc holds 23 texts")
-    check(all(EN[n] and DE[n] for n in names), "MOD-100 every text has English and German")
+    check(len(names) == 24 and len(set(names)) == 24, "MOD-110 modDesc holds 24 texts")
+    check(all(EN[n] and DE[n] for n in names), "MOD-110 every text has English and German")
     used = set()
     for f in ("boxTruck.xml", "flatbedTruck.xml", "dumpTruck.xml"):
         used |= set(re.findall(r"\$l10n_(\w+)", read(f)))
@@ -110,12 +110,12 @@ def test_texts():
         used |= set(re.findall(r'\b(?:open|close|select) = "(\w+)"', src))
         used |= set(re.findall(r'getText\("(\w+)"', src))
     missing = [k for k in used if k not in names and not (k.startswith(GAME_PREFIXES) and not k.startswith("action_"))]
-    check(not missing, "MOD-100 every text the XMLs and scripts use is the mod's or the game's (missing: %s)" % missing)
+    check(not missing, "MOD-110 every text the XMLs and scripts use is the mod's or the game's (missing: %s)" % missing)
     mod_like = [k for k in used if k not in names and ("boxTruck" in k or "flatbed" in k or "boxCurtain" in k
                                                        or "BoxWhite" in k)]
-    check(not mod_like, "MOD-100 no mod text is missing from modDesc (%s)" % mod_like)
+    check(not mod_like, "MOD-110 no mod text is missing from modDesc (%s)" % mod_like)
     unused = [n for n in names if n not in used]
-    check(not unused, "MOD-100 every modDesc text is used (unused: %s)" % unused)
+    check(not unused, "MOD-110 every modDesc text is used (unused: %s)" % unused)
 
 
 def description_blocks(text):

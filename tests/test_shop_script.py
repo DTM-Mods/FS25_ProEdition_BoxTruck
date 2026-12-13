@@ -164,6 +164,61 @@ def test_moddesc_unreadable():
           % list(r.values()))
 
 
+ROWS = r'''
+function rows(list) local t = {} for _, n in ipairs(list) do table.insert(t, {name = n, texts = {n}}) end return t end
+function names(list) local t = {} for _, o in ipairs(list) do table.insert(t, o.name) end return table.concat(t, ",") end
+function configure(item, sets)
+    SCS_BUILD = function(self) for _, s in ipairs(sets) do table.insert(self.configSelection.options, rows(s)) end end
+    local screen = {}
+    local r = ShopConfigScreen.processStoreItemConfigurations(screen, item, "veh", "sale")
+    local out = {}
+    for _, list in ipairs(screen.configSelection.options) do table.insert(out, names(list)) end
+    return r, table.concat(out, " | ")
+end
+DUMP = {xmlFilename = MOD_DIR .. "dumpTruck.xml", customEnvironment = MOD_NAME}
+UP = {xmlFilename = string.upper(MOD_DIR .. "dumpTruck.xml"), customEnvironment = MOD_NAME}
+'''
+
+
+def configure(lua, item, sets):
+    lua.globals().SETS = lua.table_from([lua.table_from(s) for s in sets])
+    return lua.eval("{configure(%s, SETS)}" % item)
+
+
+def test_capacity_under_engine():
+    lua = lua_state()
+    lua.execute(ROWS)
+    r = configure(lua, "DUMP", [["motor", "wheel", "design", "design2", "fillUnit", "design3"]])
+    check(r[2] == "motor,fillUnit,wheel,design,design2,design3",
+          "DUMP-220 Capacity comes second, directly under Engine setup; the rest keep their order (%s)" % r[2])
+    check(r[1] == "configResult", "DUMP-220 the screen's own result is returned")
+    r = configure(lua, "DUMP", [["motor", "fillUnit", "wheel"], ["wheel", "design", "motor", "fillUnit"]])
+    check(r[2] == "motor,fillUnit,wheel | wheel,design,motor,fillUnit",
+          "DUMP-220 every configuration set: in place stays, otherwise directly under Engine setup (%s)" % r[2])
+    r = configure(lua, "DUMP", [["design", "wheel", "fillUnit"]])
+    check(r[2] == "fillUnit,design,wheel", "DUMP-220 no Engine setup row: Capacity comes first (%s)" % r[2])
+    r = configure(lua, "DUMP", [["motor", "wheel", "design"]])
+    check(r[2] == "motor,wheel,design", "DUMP-220 no Capacity row: nothing added or moved (%s)" % r[2])
+    r = configure(lua, "UP", [["motor", "wheel", "fillUnit"]])
+    check(r[2] == "motor,fillUnit,wheel", "DUMP-220 the path match ignores letter case (%s)" % r[2])
+    others = (("our Box Truck", '{xmlFilename = MOD_DIR .. "boxTruck.xml", customEnvironment = MOD_NAME}'),
+              ("a game vehicle", '{xmlFilename = "data/vehicles/x/dumpTruck.xml"}'),
+              ("another mod's dumpTruck.xml", '{xmlFilename = "C:/mods/Other/dumpTruck.xml", customEnvironment = "Other"}'))
+    for label, item in others:
+        r = configure(lua, item, [["motor", "wheel", "fillUnit"]])
+        check(r[2] == "motor,wheel,fillUnit", "DUMP-220 %s keeps the game's order (%s)" % (label, r[2]))
+    ok = lua.eval(r'''(function()
+        SCS_BUILD = function(self) self.configSelection = nil end
+        local a = ShopConfigScreen.processStoreItemConfigurations({}, DUMP)
+        SCS_BUILD = function(self) self.configSelection.options = {{"x", 5}, rows({"wheel", "fillUnit"})} end
+        local s = {}
+        local b = ShopConfigScreen.processStoreItemConfigurations(s, DUMP)
+        local c = ShopConfigScreen.processStoreItemConfigurations({}, nil)
+        return a == "configResult" and b == "configResult" and c == "configResult"
+            and names(s.configSelection.options[2]) == "fillUnit,wheel" end)()''')
+    check(ok is True, "DUMP-220 no option list, odd rows or no store item: no error, the screen's result is returned")
+
+
 def main():
     return run_tests(globals(), "test_shop_script")
 

@@ -7,5 +7,5 @@
   "flatbedTruck.i3d.shapes": "9b99a4ae26650b743e5896928d1496e17d51f96dba8508f60b3d43ffdb473f01",
   "scripts/BoxTruckBody.lua": "9663e8a11aa7b3fe94953d32e85fc3a04ea95dcb6b16b8000d8b151b8d8b8883",
   "scripts/FlatbedBody.lua": "a903420b58389e7be0e5722c29015afd42ccffdfc8922bfe5bac8d501ac3c696",
-  "scripts/ProEditionStoreCategory.lua": "5e41effd2d1045fb2193ba2b8789b8c9a321afbf009e1c624d5f38c076ec6178"
+  "scripts/ProEditionStoreCategory.lua": "b65ffe31b79442e18bc99e69b88d9fdbe78df25ade7ca4784cc9a823b70416a1"
 }

@@ -3,7 +3,8 @@ from pathlib import Path
 import copy,json,math,xml.etree.ElementTree as ET
 R=Path(__file__).resolve().parents[2];OUT=R/'source/dump_runtime'
 TAGS={'TransformGroup','Shape','Light','Camera','ReferenceNode'}
-import runpy
+import runpy,sys
+sys.path.insert(0,str(OUT));import ram_kinematics as K   # DUMP-160 ram + U-joint poses
 effects=runpy.run_path(str(OUT/'fliegl_effects.py'))
 effect_asset=effects['prepare']()
 body=ET.parse(R/'assets/dumpTruck/body.i3d').getroot()
@@ -75,7 +76,7 @@ for variant in ['std','high']:
 fuel=copy.deepcopy(v.find('fillUnit/fillUnitConfigurations/fillUnitConfiguration/fillUnits'))
 fuc=v.find('fillUnit/fillUnitConfigurations');fuc.clear();fuc.set('title','$l10n_configuration_dumpSize')
 manifest=json.loads((OUT/'body_manifest.json').read_text())
-for index,(variant,label,capacity,price) in enumerate([('std','Small',25000,0),('high','Large',50000,6000)],1):
+for index,(variant,label,capacity,price) in enumerate([('std','Small',25000,0),('high','Large',50000,15000)],1):
     c=ET.SubElement(fuc,'fillUnitConfiguration',name='$l10n_configuration_dump'+label,price=str(price),saveId=label.lower())
     if index==1:c.set('isDefault','true')
     for dep in ['fillVolume','dischargeable']:ET.SubElement(c,'dependentConfiguration',name=dep,index=str(index))
@@ -97,7 +98,7 @@ dis=ET.SubElement(v,'dischargeable');configs=ET.SubElement(dis,'dischargeableCon
 for index,variant in enumerate(['std','high'],1):
     c=ET.SubElement(configs,'dischargeableConfiguration')
     for mode in ['Back','Left','Right']:
-        dn=ET.SubElement(c,'dischargeNode',node='dumpDischarge'+mode+'_'+variant,emptySpeed='1400',fillUnitIndex='4',unloadInfoIndex=str(index),allowAIDischarge='true')
+        dn=ET.SubElement(c,'dischargeNode',node='dumpDischarge'+mode+'_'+variant,emptySpeed='2100',fillUnitIndex='4',unloadInfoIndex=str(index),allowAIDischarge='true')
         ET.SubElement(dn,'info',width='2.4' if mode=='Back' else '5.7',length='.5')
 trailer=ET.SubElement(ET.SubElement(ET.SubElement(v,'trailer'),'trailerConfigurations'),'trailerConfiguration')
 trailer=ET.SubElement(trailer,'trailer')
@@ -118,28 +119,45 @@ def state(mode,t):
         states['dump_'+variant]=(bodypos,rot)
         if mode=='Back':states['gate_'+variant]=(None,(math.degrees(a),0,0))
         else:states['wall'+('L' if mode=='Left' else 'R')+'_'+variant]=(None,(0,0,math.degrees(a) if mode=='Left' else -math.degrees(a)))
-    base=(0,1.15,.6);d=tuple(target[i]-base[i] for i in range(3));L=math.sqrt(sum(x*x for x in d));direction=tuple(x/L for x in d)
-    rodrot=(-math.degrees(math.atan2(d[1],math.hypot(d[0],d[2]))),math.degrees(math.atan2(d[0],d[2])),0)
-    for i in range(6):
-        pos=tuple(base[j]+direction[j]*i*(L-.85)/5 for j in range(3))
-        states['ramBarrel' if i==0 else 'ramStage'+str(i)]=(pos,rodrot)
+    # DUMP-160: ram, stages and both U-joint crosses from the shared kinematics (top pivot at body 0,-0.10,4)
+    for node,(pos,Rn) in K.ram(mode,t).items():states[node]=(pos,K.euler(Rn))
     return states
 for mode in ['Back','Left','Right']:
     animation=ET.SubElement(anims,'animation',name='dumpTip'+mode);duration=14 if mode=='Back' else 12;N=30
+    keys=[state(mode,i/N) for i in range(N+1)]
+    # Euler angles unwrapped along the whole animation, so segment i ends exactly where segment i+1 starts (DUMP-060)
+    rots={node:[keys[0][node][1]] for node in keys[0]}
+    for k in range(1,N+1):
+        for node in rots:rots[node].append(K.unwrap(rots[node][-1],keys[k][node][1]))
     for i in range(N):
-        start,end=state(mode,i/N),state(mode,(i+1)/N)
-        for node,(pos,rot) in start.items():
-            p=ET.SubElement(animation,'part',node=node,startTime=f'{duration*i/N:.6f}',endTime=f'{duration*(i+1)/N:.6f}',startRot=fmt(rot),endRot=fmt(end[node][1]))
-            if pos is not None:p.set('startTrans',fmt(pos));p.set('endTrans',fmt(end[node][0]))
+        for node,(pos,rot) in keys[i].items():
+            p=ET.SubElement(animation,'part',node=node,startTime=f'{duration*i/N:.6f}',endTime=f'{duration*(i+1)/N:.6f}',startRot=fmt(rots[node][i]),endRot=fmt(rots[node][i+1]))
+            if pos is not None:p.set('startTrans',fmt(pos));p.set('endTrans',fmt(keys[i+1][node][0]))
 # One bucket-color choice, copied exactly from the current main paint palette.
 palette=copy.deepcopy(v.find('baseColorConfigurations'));palette.tag='designColor3Configurations';palette.set('title','$l10n_configuration_dumpBucketColor')
 for e in list(palette):
     if e.tag=='material':palette.remove(e)
     else:
         e.tag='designColor3Configuration'
-        if e.get('color')=='VOLVO_GREY1':e.set('isDefault','true')
+        e.attrib.pop('isDefault',None)
+# DUMP-190 (user 2026-12-12: "it's supposed to look like the Fliegl"): Galvanized = base-game zincGalvanized with no
+# tint, last in the list so saved trucks keep their color index, and the default.
+ET.SubElement(palette,'designColor3Configuration',materialTemplateName='zincGalvanized',name='$l10n_configuration_colorGalvanized',isDefault='true')
 ET.SubElement(palette,'material',materialSlotName='dumpBucket_color_mat');v.append(palette)
 effects['attach_xml'](v)
+# Dump truck: Sleeper roof only, no Globetrotter XL (user, 2026-12-12). The Sleeper keeps saveId 2 so saved trucks
+# keep their roof (VehicleConfigurationItem: saves store saveId, default = index). The Globetrotter parts are visible
+# in the i3d, so the Sleeper now hides them itself; the roof presets (configurationSets) are dropped.
+roofs=v.find('designConfigurations');globetrotter,sleeper=list(roofs)
+assert globetrotter.get('name')=='1' and sleeper.get('isDefault')=='true'
+for o in globetrotter.findall('objectChange'):
+    hide=ET.SubElement(sleeper,'objectChange',node=o.get('node'))
+    for key,val in o.attrib.items():
+        if key.endswith('Inactive'):hide.set(key[:-len('Inactive')]+'Active',val)
+roofs.remove(globetrotter);sleeper.set('saveId','2')
+v.remove(v.find('configurationSets'))
+# maxMass 35100 was set by hand in the 1.6.0.0 XML after the build; kept here so rebuilds don't drop it (Claude, 2026-12-12).
+v.find('base/components').set('maxMass','35100')
 ET.indent(v);ET.ElementTree(v).write(R/'dumpTruck.xml',encoding='utf-8',xml_declaration=True)
 (OUT/'expanded_scene.xml').write_text(ET.tostring(expanded,encoding='unicode'))
 (OUT/'vehicle_manifest.json').write_text(json.dumps({'mappings':len(maps),'animations':{a.get('name'):len(a) for a in anims if a.get('name','').startswith('dump')},'fill_unit_bulk_index':4,'prices':[175000,181000]},indent=2))

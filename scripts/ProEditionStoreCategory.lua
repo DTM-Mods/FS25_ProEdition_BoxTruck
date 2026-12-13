@@ -58,5 +58,56 @@ function ProEditionStoreCategory.loadItem(storeManager, superFunc, rawXMLFilenam
     return superFunc(storeManager, rawXMLFilename, baseDir, customEnvironment, ...)
 end
 
+-- DUMP-220: on the configuration screen the Dump Truck's Capacity row (configuration type fillUnit) comes directly under
+-- Engine setup (motor). The screen builds configSelection.options (one row list per configuration set) in the game's
+-- type order; only that list is reordered, only for this mod's dumpTruck.xml. No row is added or removed.
+local DUMP_XML = string.lower(modDirectory .. "dumpTruck.xml")
+
+local function rowName(row)
+    if type(row) == "table" then
+        return row.name or row.configName
+    end
+    return nil
+end
+
+local function capacityUnderEngine(rows)
+    if type(rows) ~= "table" then
+        return
+    end
+    local capacityIndex, engineIndex
+    for i, row in ipairs(rows) do
+        local name = rowName(row)
+        if name == "fillUnit" and capacityIndex == nil then
+            capacityIndex = i
+        elseif name == "motor" and engineIndex == nil then
+            engineIndex = i
+        end
+    end
+    if capacityIndex == nil then
+        return
+    end
+    local row = table.remove(rows, capacityIndex)
+    if engineIndex ~= nil and engineIndex > capacityIndex then
+        engineIndex = engineIndex - 1
+    end
+    table.insert(rows, (engineIndex or 0) + 1, row)
+end
+
+function ProEditionStoreCategory.processStoreItemConfigurations(screen, superFunc, storeItem, ...)
+    local result = superFunc(screen, storeItem, ...)
+    if type(storeItem) == "table" and type(storeItem.xmlFilename) == "string"
+        and string.lower(storeItem.xmlFilename) == DUMP_XML
+        and type(screen.configSelection) == "table" and type(screen.configSelection.options) == "table" then
+        for _, rows in ipairs(screen.configSelection.options) do
+            capacityUnderEngine(rows)
+        end
+    end
+    return result
+end
+
 StoreManager.loadMapData = Utils.overwrittenFunction(StoreManager.loadMapData, ProEditionStoreCategory.loadMapData)
 StoreManager.loadItem = Utils.overwrittenFunction(StoreManager.loadItem, ProEditionStoreCategory.loadItem)
+if ShopConfigScreen ~= nil and ShopConfigScreen.processStoreItemConfigurations ~= nil then
+    ShopConfigScreen.processStoreItemConfigurations = Utils.overwrittenFunction(ShopConfigScreen.processStoreItemConfigurations,
+        ProEditionStoreCategory.processStoreItemConfigurations)
+end

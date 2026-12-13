@@ -1,9 +1,9 @@
 {
-  "mappings": 368,
+  "mappings": 406,
   "animations": {
-    "dumpTipBack": 302,
-    "dumpTipLeft": 302,
-    "dumpTipRight": 302
+    "dumpTipBack": 362,
+    "dumpTipLeft": 362,
+    "dumpTipRight": 362
   },
   "fill_unit_bulk_index": 4,
   "prices": [

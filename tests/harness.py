@@ -231,6 +231,14 @@ StoreManager = {
     end,
 }
 Utils = {overwrittenFunction = function(old, new) return function(self, ...) return new(self, old, ...) end end}
+-- the configuration screen (ProEditionStoreCategory.lua wraps processStoreItemConfigurations): it builds
+-- self.configSelection.options, one list of rows per configuration set; SCS_BUILD fills them in the tests
+SCS_BUILD = nil
+ShopConfigScreen = {processStoreItemConfigurations = function(self, storeItem, vehicle, saleItem)
+    self.configSelection = {options = {}}
+    if SCS_BUILD ~= nil then SCS_BUILD(self, storeItem, vehicle, saleItem) end
+    return "configResult"
+end}
 XML_FAIL = false
 XMLFile = {load = function(name, filename)
     if XML_FAIL then return nil end

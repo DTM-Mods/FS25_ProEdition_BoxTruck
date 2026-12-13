@@ -29,3 +29,12 @@
 
 
 - ZIPPING (user rule, 2026-11-09, every AI, every mod): build EVERY zip with `python -I "MOD PROJECTS\Library\_FS25Knowledge\tools\build_zip.py" <modFolder> <out.zip>`. NEVER use PowerShell Compress-Archive (it writes backslash paths). Then list the zip and confirm no `\` in any entry.
+
+## Spec first (SDD)
+
+- SPEC FIRST (user's rule, 2026-12-12, every AI, every project): any mod with a `docs/specs` folder is spec-driven
+  (SDD). Before changing code, models or XML: read `docs/specs/README.md` and the area's spec file, then
+  1) change the spec FIRST (add or change the numbered requirement), 2) then the test that cites its ID,
+  3) then the code/assets, 4) run the tests. A changed requirement is never edited in place: strike it through
+  (`~~**DUMP-040**~~ Retired in <version>, replaced by DUMP-110.`) and add a new number; numbers are never reused.
+  Name the requirement IDs in your reply. Goal: fastest work with the fewest mistakes.

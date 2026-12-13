@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>DTM Mods, PropaineX</author>
-    <version>1.6.0.0</version>
+    <version>1.6.0.1</version>
     <title>
         <en>Box Truck Pro Edition</en>
         <de>Kofferaufbau-LKW Pro Edition</de>
@@ -45,7 +45,20 @@ U = select left or right curtain
 
 Dump Truck: Small (25,000 L) or Large (50,000 L) bulk body, rear/left/right tipping, and one Bucket color choice using the existing truck palette. The large body has fixed upper sides and opening lower doors.
 
-Changelog 1.6.0.0:
+Changelog 1.6.0.1:
+- Fixed: silos, augers and harvesters can fill the Dump Truck (the first server build, 1.6.0.0, could not be filled).
+- Dump Truck: Sleeper cab only (no Globetrotter XL roof option).
+- Dump Truck: the Small body is included in the price; the Large body costs $15,000 extra.
+- Dump Truck: the Small body's side taper now ends at the second hinge instead of running to the back.
+- Dump Truck: unloads 50% faster (2,100 L/s instead of 1,400 L/s).
+- Dump Truck: the tipping ram is now mounted on real U-joints at both ends (pins, crosses and forks that follow every tip).
+- Dump Truck: the Large body's tailgate now closes flush with the side walls.
+- Dump Truck: brighter, cleaner body shading, and a new Galvanized bucket finish (like the Fliegl ASW) as the default.
+- Dump Truck: the ram rods are now smooth, polished chrome.
+- Dump Truck: the Body size option is now called Capacity and sits right under Engine setup in the shop.
+- Dump Truck: safety decals on both bodies: danger, warning, caution and notice labels, pinch point and grease labels, a data plate, red/white reflective tape and the tailgate lettering.
+- Dump Truck: every truck gets its own serial number on the data plate, picked when you buy it (trucks you already own get one on their next load).
+- Dump Truck: the load's weight now sits in the bucket over the rear axles, so a loaded truck no longer dives onto its front bumper.
 - Added Dump Truck beside Box Truck and Flatbed, with Small/Large body selection.
 - Added one paint choice for the whole bucket, using the existing color palette.
 - Shop images: all three trucks now share the same look.]]></en>
@@ -87,7 +100,20 @@ U = linke oder rechte Plane wählen
 
 Kipper: Kleine (25.000 l) oder große (50.000 l) Mulde, Kippen nach hinten/links/rechts und eine Muldenfarbe aus der vorhandenen LKW-Farbpalette. Beim großen Aufbau bleiben die oberen Seiten fest; nur die unteren Klappen öffnen sich.
 
-Changelog 1.6.0.0:
+Changelog 1.6.0.1:
+- Behoben: Silos, Förderschnecken und Drescher können den Kipper befüllen (der erste Server-Build 1.6.0.0 ließ sich nicht befüllen).
+- Kipper: nur Sleeper-Kabine (keine Globetrotter-XL-Option).
+- Kipper: die kleine Mulde ist im Preis enthalten; die große Mulde kostet 15.000 $ Aufpreis.
+- Kipper: die seitliche Schräge der kleinen Mulde endet jetzt am zweiten Scharnier statt am Heck.
+- Kipper: entlädt 50 % schneller (2.100 l/s statt 1.400 l/s).
+- Kipper: der Kippzylinder sitzt jetzt an beiden Enden in echten Kardangelenken (Bolzen, Kreuze und Gabeln, die jeder Kippbewegung folgen).
+- Kipper: die Heckklappe der großen Mulde schließt jetzt bündig mit den Seitenwänden.
+- Kipper: hellere, sauberere Schattierung und eine neue verzinkte Muldenoberfläche (wie beim Fliegl ASW) als Standard.
+- Kipper: die Kolbenstangen des Kippzylinders sind jetzt glatt poliert verchromt.
+- Kipper: die Option Aufbaugröße heißt jetzt Kapazität und steht im Shop direkt unter Motor.
+- Kipper: Sicherheitsaufkleber an beiden Aufbauten: Gefahren-, Warn-, Vorsichts- und Hinweisschilder, Quetschstellen- und Schmierschilder, Typenschild, rot-weiße Reflexstreifen und die Heckklappen-Beschriftung.
+- Kipper: jeder Kipper bekommt beim Kauf seine eigene Seriennummer auf dem Typenschild (vorhandene Kipper beim nächsten Laden).
+- Kipper: das Gewicht der Ladung liegt jetzt in der Mulde über den Hinterachsen; beladen taucht die Front nicht mehr bis zur Stoßstange ein.
 - Kipper neben Kofferaufbau und Pritsche ergänzt, mit kleinem oder großem Aufbau.
 - Eine gemeinsame Muldenfarbe aus der vorhandenen Farbpalette ergänzt.
 - Shopbilder: alle drei LKW haben jetzt dasselbe Aussehen.]]></de>
@@ -155,9 +181,10 @@ Changelog 1.6.0.0:
         <text name="configuration_boxCurtainFSL"><en>Farming Simulator League</en><de>Farming Simulator League</de></text>
         <text name="configuration_boxCurtainPlain"><en>Plain white</en><de>Weiß ohne Druck</de></text>
         <text name="configuration_colorBoxWhite"><en>White (body)</en><de>Weiß (Aufbau)</de></text>
-        <text name="configuration_dumpSize"><en>Body size</en><de>Aufbaugröße</de></text>
+        <text name="configuration_dumpSize"><en>Capacity</en><de>Kapazität</de></text>
         <text name="configuration_dumpSmall"><en>Small</en><de>Klein</de></text>
         <text name="configuration_dumpLarge"><en>Large</en><de>Groß</de></text>
         <text name="configuration_dumpBucketColor"><en>Bucket color</en><de>Muldenfarbe</de></text>
+        <text name="configuration_colorGalvanized"><en>Galvanized</en><de>Verzinkt</de></text>
     </l10n>
 </modDesc>

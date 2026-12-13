@@ -49,7 +49,60 @@
       "high"
     ]
   ],
-  "approved": "v11",
+  "approved": "v16",
+  "smallTaperFrom": "v13",
+  "smallTaperRearZ": -0.618,
+  "largeGateHalfWidth": 1.285,
+  "largeSideRearZ": -4.47,
+  "bucketAO": {
+    "mean": 0.79,
+    "blackShare": 0.0
+  },
+  "decalsFrom": "v17",
+  "decals": {
+    "perPart": {
+      "wallL_std": {
+        "labels": 11,
+        "tapeM": 5.8,
+        "serials": 10
+      },
+      "wallR_std": {
+        "labels": 10,
+        "tapeM": 5.8
+      },
+      "gate_std": {
+        "labels": 2,
+        "tapeM": 4.24
+      },
+      "wallL_high": {
+        "labels": 11,
+        "tapeM": 5.8,
+        "serials": 10
+      },
+      "wallR_high": {
+        "labels": 10,
+        "tapeM": 5.8
+      },
+      "gate_high": {
+        "labels": 2,
+        "tapeM": 6.88
+      }
+    },
+    "maxGap": 0.003,
+    "count": 96
+  },
+  "serials": [
+    "PX25-9238-C",
+    "PX25-7925-F",
+    "PX25-8771-A",
+    "PX25-6182-N",
+    "PX25-9434-H",
+    "PX25-1177-N",
+    "PX25-6667-D",
+    "PX25-0810-D",
+    "PX25-3566-N",
+    "PX25-1727-P"
+  ],
   "sizes": {
     "Small": 25000,
     "Large": 50000

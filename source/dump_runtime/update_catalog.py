@@ -14,7 +14,7 @@ if '<type name="dumpTruckPro"' not in text:
         </type>
     </vehicleTypes>''')
     text=text.replace('        <storeItem xmlFilename="flatbedTruck.xml" />','        <storeItem xmlFilename="flatbedTruck.xml" />\n        <storeItem xmlFilename="dumpTruck.xml" />')
-    labels=[('configuration_dumpSize','Body size','Aufbaugröße'),('configuration_dumpSmall','Small','Klein'),('configuration_dumpLarge','Large','Groß'),('configuration_dumpBucketColor','Bucket color','Muldenfarbe')]
+    labels=[('configuration_dumpSize','Capacity','Kapazität'),('configuration_dumpSmall','Small','Klein'),('configuration_dumpLarge','Large','Groß'),('configuration_dumpBucketColor','Bucket color','Muldenfarbe')]
     text=text.replace('    </l10n>',''.join('        <text name="%s"><en>%s</en><de>%s</de></text>\n'%row for row in labels)+'    </l10n>')
     for lang,block,summary,changes in [
         ('en','Dump Truck Pro Edition\nCategory: Pro Edition Trucks\nPrice: $175,000\nPower: 425 - 600 hp\nMax. speed: 90 kph',
@@ -43,7 +43,7 @@ if '## 1.6.0.0' not in s:
     patch.write_text(s,encoding='utf-8')
 readme=R/'README.md';s=readme.read_text(encoding='utf-8').replace('Two trucks in the shop','Three trucks in the shop')
 if '**Dump Truck**' not in s:
-    insertion='**Dump Truck**: choose **Small** (25,000 L) or **Large** (50,000 L) in its **Body size** option. One **Bucket color** choice paints the complete bucket from the same palette as the truck. Includes the cab shield, a full-length taper on Small, and fixed upper sides with opening lower doors on Large. Base price $175,000; Large adds $6,000. Rear, left and right tipping use the native trailer controls. This addition is **untested in game**.\n\n'
+    insertion='**Dump Truck**: choose **Small** (25,000 L) or **Large** (50,000 L) in its **Capacity** option. One **Bucket color** choice paints the complete bucket from the same palette as the truck. Includes the cab shield, a side taper on Small that ends at the second hinge, and fixed upper sides with opening lower doors on Large. Base price $175,000; Large adds $15,000. Rear, left and right tipping use the native trailer controls. This addition is **untested in game**.\n\n'
     s=s.replace('Price $175,000 (Box Truck)',insertion+'Price $175,000 (Box Truck)',1)
 readme.write_text(s,encoding='utf-8')
 print('CATALOG_UPDATED',md.findtext('version'),'three store items; matching palette; no package')

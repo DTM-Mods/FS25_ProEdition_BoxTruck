@@ -23,9 +23,12 @@ for their own shop tile.
   (BODY-100, FLAT-110).
 
 ## Texts
-- **MOD-100** modDesc.xml holds 23 texts, each in English and German. Every `$l10n_` text the vehicle XMLs use and
-  every text the scripts ask `g_i18n` for is either one of them or the game's own (`configuration_`, `function_`,
-  `typeDesc_`, `unit_`, `info_`, `ui_` texts the game has), and each of the 23 is used by a vehicle XML or a script.
+- ~~**MOD-100**~~ Retired in 1.6.0.1, replaced by MOD-110. (Was: modDesc.xml holds 23 texts, each in English and
+  German; every text used is the mod's or the game's, and each of the 23 is used.)
+- **MOD-110** modDesc.xml holds 24 texts (1.6.0.1 adds `configuration_colorGalvanized`, DUMP-190), each in English and
+  German. Every `$l10n_` text the vehicle XMLs use and every text the scripts ask `g_i18n` for is either one of them or
+  the game's own (`configuration_`, `function_`, `typeDesc_`, `unit_`, `info_`, `ui_` texts the game has), and each of
+  the 24 is used by a vehicle XML or a script.
 
 ## Description
 - **MOD-200** The English and the German description start with GIANTS' template for each truck, the Box Truck first

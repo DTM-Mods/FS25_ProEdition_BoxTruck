@@ -4,6 +4,23 @@
 
 # Patch notes
 
+## 1.6.0.1 — 2026-12-12
+
+- Fixed: nothing could fill the Dump Truck (silo spouts, augers, harvesters). Its fill root had no collision, so the game logged "Missing collision group bit 30 (FILLABLE)". Each body now has a kinematic fill box with the FILLABLE bit, like base-game trailers.
+- Dump Truck: Sleeper roof only. The Globetrotter XL roof option and the roof presets are removed; saved trucks keep their Sleeper roof (saveId 2). The raised cab guard is now used only for the larger aero parts or a safety frame.
+- Dump Truck price: the Small body is included in the truck price; the Large body now adds $15,000 (was $6,000) (DUMP-130).
+- Dump Truck Small body: the side taper now ends at the second top hinge (counted front to back, z -0.62) instead of running the full length (v13 model; DUMP-140 replaces DUMP-030).
+- Dump Truck unloads 50% faster: 2,100 L/s instead of 1,400 L/s on every tip side and both sizes (DUMP-150).
+- Dump Truck ram: U-joints at both ends (DUMP-160). Bottom: left-right pin through new profiled chassis lugs (the old square ear blocks and half-length pin stub are gone; cross plate lowered 2.5 cm), spider cross, second pin through a flanged fork on the barrel. Top: left-right pin through new lugs under the bucket floor, spider cross, second pin through a rod-end fork on the top stage. Top pivot 10 cm lower (body 0,-0.10,4) so the forks clear the floor plate. The crosses move in all three tip animations; ram poses come from `source/dump_runtime/ram_kinematics.py`. Checked in the GIANTS engine: pins meet the cross centres at rest, full rear and full left tip.
+- Large body tailgate flush with the side walls; side plates reach the corner posts (DUMP-170, v14).
+- Body shading re-baked (v16): no more black patches; ambient occlusion lifted to a natural range (bucket average 0.79, Fliegl ASW ~0.72) (DUMP-180).
+- New Bucket color "Galvanized" (base-game zincGalvanized, no tint, the Fliegl ASW 271 finish), added at the end of the list so saved trucks keep their color, and made the default (DUMP-190, replaces DUMP-090). One new text: MOD-110 replaces MOD-100.
+- Ram rods (the five telescopic stages): base-game chrome material with the default normal map and vmask instead of the galvanized spangle and the body's baked atlas (DUMP-200). Barrel stays dark painted, pins galvanized.
+- Shop: the Dump Truck's "Body size" option is now called Capacity (DUMP-210, DUMP-020 retired) and sits second, directly under Engine setup (DUMP-220): `ProEditionStoreCategory.lua` moves that one row after the game builds the list, for the Dump Truck only.
+- Dump body safety decals (DUMP-230, preview v17): ANSI-style DANGER crush / WARNING stay clear / WARNING power lines / CAUTION lower body labels, pinch point and grease labels, data plate (left), red/white DOT-C2 tape on the bottom rails and tailgate, "STAY BACK 200 FT" tailgate lettering. One shape per side wall and tailgate (they move with them), alpha-blended vehicleShader decal material, `assets/dumpTruck/dumpDecals_diffuse.dds` (BC3). Drawn by `previews/dump_v17_decals/make_decals.py`; placed by `place_decals.py`, called from `export_runtime_body.py`.
+- Data plate serial number per truck (DUMP-250, DUMP-230 retired -> DUMP-240): ten serial stickers `dumpSerial1..10_<size>` over the plate's serial line; `DumpTruckBody` picks one at random for a new truck (or an owned truck without one), saves it as `#serial` and sends it to joining players in 4 bits.
+- Load weight in the bucket (DUMP-260): the game puts fill mass at the component's center of mass (chassis z 1.55, ~70% of a load on the front axle). `DumpTruckBody` overwrites `updateMass` and, on the server, moves the main component's center of mass to the mass-weighted mix of the XML value and the load center (fill box bottom center + half the fill height, through the body so it follows tipping). Front springs unchanged.
+
 ## 1.6.0.0 — 2026-12-12 — Dump Truck
 
 - Added Dump Truck as a third entry beside Box Truck and Flatbed in Pro Edition Trucks.

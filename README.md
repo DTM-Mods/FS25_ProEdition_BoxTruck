@@ -43,7 +43,7 @@ Three trucks in the shop under **Pro Edition > Pro Edition Trucks**, all on the 
 - Side-wall version: a stainless tailgate that opens and closes with the side walls on **X**
 - Nine tension belts; works with Universal Autoload (2.44 m between the stakes, so euro pallets fit 2 across sideways)
 
-**Dump Truck**: choose **Small** (25,000 L) or **Large** (50,000 L) in its **Body size** option. One **Bucket color** choice paints the complete bucket from the same palette as the truck. Includes the cab shield, a full-length taper on Small, and fixed upper sides with opening lower doors on Large. Base price $175,000; Large adds $6,000. Rear, left and right tipping use the native trailer controls. This addition is **untested in game**.
+**Dump Truck**: choose **Small** (25,000 L) or **Large** (50,000 L) in its **Capacity** option. One **Bucket color** choice paints the complete bucket from the same palette as the truck. Includes the cab shield, a side taper on Small that ends at the second hinge, and fixed upper sides with opening lower doors on Large. Base price $175,000; Large adds $15,000. Rear, left and right tipping use the native trailer controls. This addition is **untested in game**.
 
 Price $175,000 (Box Truck) or $155,000 (Flatbed Truck), top speed 90 km/h. Works in multiplayer. All controls can be changed in the controls menu.
 
